@@ -40,6 +40,7 @@ public class Terrain {
     private int getCloseX(int x){
         int closeFromUp = (x / Block.SIZE) * Block.SIZE;
         int closeFromDown = ((x + Block.SIZE - 1) / Block.SIZE) * Block.SIZE;
+        return Math.abs(closeFromUp - closeFromDown);
     }
 
 }
