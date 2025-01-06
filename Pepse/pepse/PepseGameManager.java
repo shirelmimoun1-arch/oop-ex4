@@ -7,9 +7,9 @@ import danogl.gui.ImageReader;
 import danogl.gui.SoundReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.WindowController;
-import pepse.world.Block;
-import pepse.world.Sky;
-import pepse.world.Terrain;
+import danogl.gui.rendering.TextRenderable;
+import danogl.util.Vector2;
+import pepse.world.*;
 import pepse.world.daynight.Night;
 import pepse.world.daynight.Sun;
 import pepse.world.daynight.SunHalo;
@@ -20,6 +20,9 @@ import java.util.Random;
 public class PepseGameManager extends GameManager {
     private Random rand;
     private static  final int DAY_CIRCLE = 30; //ask if its here or in night
+    private static final int AVATAR_Y_POSITION_OFFSET = 120;
+    private Avatar avatar;
+    private EnergyUi energyUi;
 
 
     @Override
@@ -46,6 +49,24 @@ public class PepseGameManager extends GameManager {
          GameObject sunHalo = SunHalo.create(sun);
          gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
 
+         float AvatarXPosition = windowController.getWindowDimensions().x()*0.5f;
+         this.avatar = new Avatar(new Vector2(AvatarXPosition,
+                 terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET),
+                 inputListener, imageReader);
+         gameObjects().addGameObject(avatar, Layer.DEFAULT);
+
+        TextRenderable energyUiText = new TextRenderable(
+                EnergyUi.ENERGY_FORMAT + 100);
+        this.energyUi = new EnergyUi(Vector2.ZERO, new Vector2(100, 100), energyUiText,
+                avatar::getEnergy);
+        gameObjects().addGameObject(energyUi, Layer.UI);
+    }
+
+    @Override
+    public void update(float deltaTime) {
+        super.update(deltaTime);
+        avatar.update(deltaTime);
+        energyUi.renderEnergyUi();
     }
 
     public static void main(String[] args) {

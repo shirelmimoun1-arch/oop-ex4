@@ -6,17 +6,22 @@ import danogl.gui.rendering.TextRenderable;
 import danogl.util.Vector2;
 
 import java.awt.*;
+import java.util.function.Supplier;
 
 public class EnergyUi extends GameObject {
     private final TextRenderable renderable;
+    private Supplier<Float> energySupplier;
+    public static final String ENERGY_FORMAT = "Energy: ";
 
-    public EnergyUi(Vector2 topLeftCorner, Vector2 dimensions, Renderable renderable, Vector2 topLeftCorner1){
+    public EnergyUi(Vector2 topLeftCorner, Vector2 dimensions, Renderable renderable,
+                    Supplier<Float> energySupplier){
         super(topLeftCorner, dimensions, renderable);
         this.renderable = (TextRenderable) renderable;
-
+        this.energySupplier = energySupplier;
     }
-    public void UpdateEnergyUi(int energy){
-        String newName = "Energy: " + energy;
+    public void renderEnergyUi(){
+        float energy = energySupplier.get();
+        String newName = ENERGY_FORMAT + energy;
         this.renderable.setString(newName);
         renderable.setColor(Color.red);
     }
