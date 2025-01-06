@@ -12,6 +12,8 @@ import java.util.List;
 
 public class Terrain {
     private static final int TERRAIN_DEPTH = 20;
+    private static final String SURFACE_TAG = "surface ground";
+    public static final String GROUND_TAG = "ground";
     private int groundHeightAtX0;
     private double seed;
     private NoiseGenerator noiseGenerator;
@@ -23,7 +25,7 @@ public class Terrain {
         this.noiseGenerator = new NoiseGenerator(this.seed, this.groundHeightAtX0);
     }
 
-    public float groundHeightAt(float x) {
+    public  float groundHeightAt(float x) {
         float noise = (float) noiseGenerator.noise(x, Block.SIZE *7);
         return groundHeightAtX0 + noise;
     }
@@ -40,10 +42,10 @@ public class Terrain {
                 Block block = new Block(blockPosition, renderable);
                 blocksList.add(block);
                 if (i ==0){
-                    block.setTag("surface ground");
+                    block.setTag(SURFACE_TAG);
                 }
                 else{
-                    block.setTag("ground");
+                    block.setTag(GROUND_TAG);
                 }
             }
         }
