@@ -10,12 +10,16 @@ import danogl.gui.WindowController;
 import pepse.world.Block;
 import pepse.world.Sky;
 import pepse.world.Terrain;
+import pepse.world.daynight.Night;
 
 import java.util.List;
 import java.util.Random;
 
 public class PepseGameManager extends GameManager {
     private Random rand;
+    private static  final int DAY_CIRCLE = 30; //ask if its here or in night
+
+
     @Override
     public void initializeGame(ImageReader imageReader, SoundReader soundReader, UserInputListener inputListener, WindowController windowController) {
         super.initializeGame(imageReader, soundReader, inputListener, windowController);
@@ -23,11 +27,16 @@ public class PepseGameManager extends GameManager {
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
         this.rand = new Random(); // TODO: check is its necessary
         Terrain terrain = new Terrain(windowController.getWindowDimensions(), this.rand.nextInt());
-        List<Block> blockList =  terrain.createInRange(0, (int)windowController.getWindowDimensions().x());
-        for(Block b : blockList) {
-            gameObjects().addGameObject(b, Layer.BACKGROUND);
+        List<Block> blockList = terrain.createInRange(0, (int) windowController.getWindowDimensions().x());
+        for (Block b : blockList) {
+            if (b.getTag().equals("ground")) {
+                gameObjects().addGameObject(b, Layer.BACKGROUND);
+            } else {
+                gameObjects().addGameObject(b, Layer.STATIC_OBJECTS);
+            }
         }
-        System.out.println("hi");
+         GameObject night = Night.create(windowController.getWindowDimensions(),DAY_CIRCLE);
+         gameObjects().addGameObject(night, Layer.FOREGROUND);
     }
 
     public static void main(String[] args) {

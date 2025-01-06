@@ -39,6 +39,12 @@ public class Terrain {
                 Vector2 blockPosition = new Vector2(x, groundHeight + i * Block.SIZE);
                 Block block = new Block(blockPosition, renderable);
                 blocksList.add(block);
+                if (i ==0){
+                    block.setTag("surface ground");
+                }
+                else{
+                    block.setTag("ground");
+                }
             }
         }
         return blocksList;
