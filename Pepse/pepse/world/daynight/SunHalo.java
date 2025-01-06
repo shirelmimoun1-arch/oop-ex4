@@ -8,7 +8,7 @@ import danogl.util.Vector2;
 
 import java.awt.*;
 
-public class SunHalo {
+public class SunHalo{
     private static final String SUN_HALO_TAG = "sunHalo";
     private static final Color HALO_COLOR = new Color(255, 255, 0, 20);
 
@@ -19,6 +19,8 @@ public class SunHalo {
         sunHalo.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         sunHalo.setCenter(sun.getCenter());
         sunHalo.setTag(SUN_HALO_TAG);
+        sunHalo.addComponent(deltaTime -> sunHalo.setCenter(sun.getCenter()));
+
         return sunHalo;
     }
 }

@@ -45,6 +45,7 @@ public class PepseGameManager extends GameManager {
 
          GameObject sunHalo = SunHalo.create(sun);
          gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
+
     }
 
     public static void main(String[] args) {
