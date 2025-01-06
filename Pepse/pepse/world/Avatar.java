@@ -1,6 +1,7 @@
 package pepse.world;
 
 import danogl.GameObject;
+import danogl.collisions.Collision;
 import danogl.gui.ImageReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.rendering.ImageRenderable;
@@ -31,7 +32,7 @@ public class Avatar extends GameObject {
         this.energy = MAX_ENERGY;
     }
 
-    public float getEnergy(){
+    public float getEnergy() {
         return this.energy;
     }
 
@@ -39,37 +40,57 @@ public class Avatar extends GameObject {
     public void update(float deltaTime) {
         super.update(deltaTime);
         float xVel = 0;
-        if (this.energy > 0){
-            if (inputListener.isKeyPressed(KeyEvent.VK_LEFT)){
+
+        if ((getVelocity().y() == 0 && getVelocity().x() ==0)||(inputListener.isKeyPressed(KeyEvent.VK_SPACE)&&inputListener.isKeyPressed(KeyEvent.VK_RIGHT))) {
+            increaseEnergy();
+            System.out.println("energy: " + this.energy);
+        }
+
+        if (this.energy > MIN_ENERGY) {
+            if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >= MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel = -VELOCITY_X;
                 decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
+
             }
-            if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT)){
+            if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >= MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel += VELOCITY_X;
                 decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
+
+
             }
             transform().setVelocityX(xVel);
-            if (inputListener.isKeyPressed(KeyEvent.VK_SPACE) && getVelocity().y() == 0){
+            if (inputListener.isKeyPressed(KeyEvent.VK_SPACE)
+                    && getVelocity().y() == 0
+                    && this.energy >= MIN_ENERGY + ENERGY_DECREMENT_JUMP) {
                 transform().setVelocityY(VELOCITY_Y);
                 decreaseEnergy(ENERGY_DECREMENT_JUMP);
-            }
-            else{
-                increaseEnergy();
             }
         }
     }
 
-    private void increaseEnergy() {
+    public void increaseEnergy() {
         this.energy += ENERGY_INCREMENT;
-        if (this.energy > MAX_ENERGY){
+        if (this.energy > MAX_ENERGY) {
             this.energy = MAX_ENERGY;
         }
+        System.out.println("energy: " + this.energy);
+
     }
 
     private void decreaseEnergy(float decrement) {
         this.energy -= decrement;
-        if (this.energy < MIN_ENERGY){
+        if (this.energy < MIN_ENERGY) {
             this.energy = MIN_ENERGY;
         }
+        System.out.println("energy: " + this.energy);
+
     }
+    @Override
+    public void onCollisionEnter(GameObject other, Collision collision) {
+        super.onCollisionEnter(other, collision);
+        if(other.getTag().equals("surface ground")){
+            this.transform().setVelocityY(0);
+        }
+    }
+
 }

@@ -20,7 +20,7 @@ import java.util.Random;
 public class PepseGameManager extends GameManager {
     private Random rand;
     private static  final int DAY_CIRCLE = 30; //ask if its here or in night
-    private static final int AVATAR_Y_POSITION_OFFSET = 120;
+    private static final int AVATAR_Y_POSITION_OFFSET = 80;
     private Avatar avatar;
     private EnergyUi energyUi;
 
@@ -28,6 +28,8 @@ public class PepseGameManager extends GameManager {
     @Override
     public void initializeGame(ImageReader imageReader, SoundReader soundReader, UserInputListener inputListener, WindowController windowController) {
         super.initializeGame(imageReader, soundReader, inputListener, windowController);
+        windowController.setTargetFramerate(100);  // שינוי קצב הפריימים ל־60 פריימים לשנייה
+
         GameObject sky = Sky.create(windowController.getWindowDimensions());
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
         this.rand = new Random(); // TODO: check is its necessary
@@ -55,8 +57,7 @@ public class PepseGameManager extends GameManager {
                  inputListener, imageReader);
          gameObjects().addGameObject(avatar, Layer.DEFAULT);
 
-        TextRenderable energyUiText = new TextRenderable(
-                EnergyUi.ENERGY_FORMAT + 100);
+        TextRenderable energyUiText = new TextRenderable("");
         this.energyUi = new EnergyUi(Vector2.ZERO, new Vector2(100, 100), energyUiText,
                 avatar::getEnergy);
         gameObjects().addGameObject(energyUi, Layer.UI);
@@ -73,3 +74,7 @@ public class PepseGameManager extends GameManager {
         new PepseGameManager().run();
     }
 }
+
+//TODO:
+// 1. check if press at the same time on left and right is working
+// 2. sun layer- add new layer? or add new layer to the ground?
