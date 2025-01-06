@@ -27,6 +27,7 @@ public class PepseGameManager extends GameManager {
         for(Block b : blockList) {
             gameObjects().addGameObject(b, Layer.BACKGROUND);
         }
+        System.out.println("hi");
     }
 
     public static void main(String[] args) {
