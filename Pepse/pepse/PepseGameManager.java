@@ -23,8 +23,10 @@ public class PepseGameManager extends GameManager {
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
         this.rand = new Random(); // TODO: check is its necessary
         Terrain terrain = new Terrain(windowController.getWindowDimensions(), this.rand.nextInt());
-        List<Block> blockList =  terrain.createInRange(0, 1);
-        gameObjects().addGameObject(blockList.getFirst(), Layer.STATIC_OBJECTS);
+        List<Block> blockList =  terrain.createInRange(0, (int)windowController.getWindowDimensions().x());
+        for(Block b : blockList) {
+            gameObjects().addGameObject(b, Layer.BACKGROUND);
+        }
     }
 
     public static void main(String[] args) {
