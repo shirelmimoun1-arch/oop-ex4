@@ -13,14 +13,12 @@ public class Fruit extends GameObject {
     private final Renderable renderable;
     private final Consumer<Float> increaseAvatarsEnergy;
     private static final float ENERGY_INCREMENT_FRUIT = 10;
-    private boolean isFruitDissapear;
 
     public Fruit(Vector2 topLeftCorner, Vector2 Dimensions, Renderable renderable,
                  Consumer<Float> increaseAvatarsEnergy) {
         super(topLeftCorner, Dimensions, renderable);
         this.renderable = renderable;
         this.increaseAvatarsEnergy = increaseAvatarsEnergy;
-        this.isFruitDissapear = false;
     }
 
     @Override

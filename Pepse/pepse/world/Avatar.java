@@ -12,12 +12,27 @@ import pepse.world.trees.Tree;
 import java.awt.event.KeyEvent;
 
 public class Avatar extends GameObject {
+    public static final float MAX_ENERGY = 100;
+
+    private static final String IDLE_IMAGE_0_PATH = "assets/idle_0.png";
+    private static final String IDLE_IMAGE_1_PATH = "assets/idle_1.png";
+    private static final String IDLE_IMAGE_2_PATH = "assets/idle_2.png";
+    private static final String IDLE_IMAGE_3_PATH = "assets/idle_3.png";
+    private static final String RUN_IMAGE_0_PATH = "assets/run_0.png";
+    private static final String RUN_IMAGE_1_PATH = "assets/run_1.png";
+    private static final String RUN_IMAGE_2_PATH = "assets/run_2.png";
+    private static final String RUN_IMAGE_3_PATH = "assets/run_3.png";
+    private static final String RUN_IMAGE_4_PATH = "assets/run_4.png";
+    private static final String RUN_IMAGE_5_PATH = "assets/run_5.png";
+    private static final String JUMP_IMAGE_0_PATH = "assets/jump_0.png";
+    private static final String JUMP_IMAGE_1_PATH = "assets/jump_1.png";
+    private static final String JUMP_IMAGE_2_PATH = "assets/jump_2.png";
+    private static final String JUMP_IMAGE_3_PATH = "assets/jump_3.png";
     private static final float VELOCITY_X = 400;
     private static final float VELOCITY_Y = -650;
     private static final float GRAVITY = 600;
     private final UserInputListener inputListener;
     private float energy;
-    public static final float MAX_ENERGY = 100;
     private static final float MIN_ENERGY = 0;
     private static final float ENERGY_INCREMENT = 1;
     private static final float ENERGY_DECREMENT_LEFT_RIGHT = 0.5f;
@@ -29,31 +44,31 @@ public class Avatar extends GameObject {
 
     public Avatar(Vector2 topLeftCorner, UserInputListener inputListener, ImageReader imageReader) {
         super(topLeftCorner, Vector2.ONES.mult(50),
-                imageReader.readImage("assets/idle_0.png", true));
+                imageReader.readImage(IDLE_IMAGE_0_PATH, true));
         physics().preventIntersectionsFromDirection(Vector2.ZERO);
         transform().setAccelerationY(GRAVITY);
         this.inputListener = inputListener;
         this.energy = MAX_ENERGY;
         this.idleAnimation = new AnimationRenderable(new ImageRenderable[]{
-                imageReader.readImage("assets/idle_0.png", true),
-                imageReader.readImage("assets/idle_1.png", true),
-                imageReader.readImage("assets/idle_2.png", true),
-                imageReader.readImage("assets/idle_3.png", true),
+                imageReader.readImage(IDLE_IMAGE_0_PATH, true),
+                imageReader.readImage(IDLE_IMAGE_1_PATH, true),
+                imageReader.readImage(IDLE_IMAGE_2_PATH, true),
+                imageReader.readImage(IDLE_IMAGE_3_PATH, true),
         }, 0.1);
         this.runAnimation = new AnimationRenderable(new ImageRenderable[]{
-                imageReader.readImage("assets/run_0.png", true),
-                imageReader.readImage("assets/run_1.png", true),
-                imageReader.readImage("assets/run_2.png", true),
-                imageReader.readImage("assets/run_3.png", true),
-                imageReader.readImage("assets/run_4.png", true),
-                imageReader.readImage("assets/run_5.png", true)
+                imageReader.readImage(RUN_IMAGE_0_PATH, true),
+                imageReader.readImage(RUN_IMAGE_1_PATH, true),
+                imageReader.readImage(RUN_IMAGE_2_PATH, true),
+                imageReader.readImage(RUN_IMAGE_3_PATH, true),
+                imageReader.readImage(RUN_IMAGE_4_PATH, true),
+                imageReader.readImage(RUN_IMAGE_5_PATH, true)
         }, 0.1);
 
         this.jumpAnimation = new AnimationRenderable(new ImageRenderable[]{
-                imageReader.readImage("assets/jump_0.png", true),
-                imageReader.readImage("assets/jump_1.png", true),
-                imageReader.readImage("assets/jump_2.png", true),
-                imageReader.readImage("assets/jump_3.png", true)
+                imageReader.readImage(JUMP_IMAGE_0_PATH, true),
+                imageReader.readImage(JUMP_IMAGE_1_PATH, true),
+                imageReader.readImage(JUMP_IMAGE_2_PATH, true),
+                imageReader.readImage(JUMP_IMAGE_3_PATH, true)
         }, 0.1);
     }
 
@@ -81,32 +96,39 @@ public class Avatar extends GameObject {
             } if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel = -VELOCITY_X;
-                if(getVelocity().y() == 0){
-                    decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
-                }
-                renderer().setRenderable(runAnimation);
-                if (isFacingRight) {
-                    renderer().setIsFlippedHorizontally(true);
-                    isFacingRight = false;
-                }
+                manageRight();
             } if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel += VELOCITY_X;
-                if(getVelocity().y() == 0){
-                    decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
-                }
-                renderer().setRenderable(runAnimation);
-                if (!isFacingRight) {
-                    renderer().setIsFlippedHorizontally(false);
-                    isFacingRight = true;
-                }
+                manageLeft();
             }
             transform().setVelocityX(xVel);
-        }
-        if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
+        } if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
             increaseEnergy(ENERGY_INCREMENT);
             renderer().setRenderable(idleAnimation);
             System.out.println("energy: " + this.energy);
+        }
+    }
+
+    private void manageLeft(){
+        if(getVelocity().y() == 0){
+            decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
+        }
+        renderer().setRenderable(runAnimation);
+        if (!isFacingRight) {
+            renderer().setIsFlippedHorizontally(false);
+            isFacingRight = true;
+        }
+    }
+
+    private void manageRight(){
+        if(getVelocity().y() == 0){
+            decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
+        }
+        renderer().setRenderable(runAnimation);
+        if (isFacingRight) {
+            renderer().setIsFlippedHorizontally(true);
+            isFacingRight = false;
         }
     }
 
