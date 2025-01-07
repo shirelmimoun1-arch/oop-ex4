@@ -19,7 +19,7 @@ public class Night {
         GameObject night = new GameObject(Vector2.ZERO, windowDimensions, nightRenderable);
         night.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         night.setTag(NIGHT_TAG);
-        new Transition<Float>(night, night.renderer()::setOpaqueness, 0f, // initial transition value
+        new Transition<>(night, night.renderer()::setOpaqueness, 0f, // initial transition value
                 MIDNIGHT_OPACITY,
                 Transition.CUBIC_INTERPOLATOR_FLOAT,
                 cycleLength/2, // transition fully over half a day

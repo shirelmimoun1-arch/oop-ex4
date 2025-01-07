@@ -10,7 +10,7 @@ import java.util.function.Supplier;
 
 public class EnergyUi extends GameObject {
     private final TextRenderable renderable;
-    private Supplier<Float> energySupplier;
+    private final Supplier<Float> energySupplier;
     public static final String ENERGY_FORMAT = "Energy: ";
 
     public EnergyUi(Vector2 topLeftCorner, Vector2 dimensions, Renderable renderable,
@@ -21,8 +21,14 @@ public class EnergyUi extends GameObject {
     }
     public void renderEnergyUi(){
         float energy = energySupplier.get();
-        String newName = ENERGY_FORMAT + energy;
+        String newName = ENERGY_FORMAT + (int)energy;
         this.renderable.setString(newName);
         renderable.setColor(Color.red);
+    }
+
+    @Override
+    public void update(float deltaTime) {
+        super.update(deltaTime);
+        renderEnergyUi();
     }
 }

@@ -12,21 +12,19 @@ import java.util.List;
 
 public class Terrain {
     private static final int TERRAIN_DEPTH = 20;
-    private static final String SURFACE_TAG = "surface ground";
-    public static final String GROUND_TAG = "ground";
-    private int groundHeightAtX0;
-    private double seed;
-    private NoiseGenerator noiseGenerator;
+    public static final String SURFACE_BLOCK_TAG = "surface block";
+    public static final String BLOCK_TAG = "block";
+    private final int groundHeightAtX0;
+    private final NoiseGenerator noiseGenerator;
     private static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
 
-    public Terrain(Vector2 windowDimensions, int seed){
-        this.groundHeightAtX0 = (int)(windowDimensions.y() * ((float) 2 /3));
-        this.seed = seed;
-        this.noiseGenerator = new NoiseGenerator(this.seed, this.groundHeightAtX0);
+    public Terrain(Vector2 windowDimensions, int seed) {
+        this.groundHeightAtX0 = (int) (windowDimensions.y() * ((float) 2 / 3));
+        this.noiseGenerator = new NoiseGenerator(seed, this.groundHeightAtX0);
     }
 
-    public  float groundHeightAt(float x) {
-        float noise = (float) noiseGenerator.noise(x, Block.SIZE *7);
+    public float groundHeightAt(float x) {
+        float noise = (float) noiseGenerator.noise(x, Block.SIZE * 7);
         return groundHeightAtX0 + noise;
     }
 
@@ -41,12 +39,12 @@ public class Terrain {
                 Vector2 blockPosition = new Vector2(x, groundHeight + i * Block.SIZE);
                 Block block = new Block(blockPosition, renderable);
                 blocksList.add(block);
-                if (i ==0){
-                    block.setTag(SURFACE_TAG);
-                }
-                else{
-                    block.setTag(GROUND_TAG);
-                }
+                block.setTag(BLOCK_TAG);
+//                if (i == 0) {
+//                    block.setTag(SURFACE_BLOCK_TAG);
+//                } else {
+//                    block.setTag(BLOCK_TAG);
+//                }
             }
         }
         return blocksList;
