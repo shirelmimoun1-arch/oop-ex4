@@ -12,7 +12,7 @@ import java.util.List;
 import java.util.Random;
 import java.util.function.Consumer;
 
-public class Tree extends GameObject {
+public class Tree {
     private static final int MIN_TRUNK_HEIGHT = 6;
     private static final int MAX_TRUNK_HEIGHT = 12;
     private static final int LEAVES_RADIUS = 6;
@@ -24,20 +24,19 @@ public class Tree extends GameObject {
     private final Renderable trunkRenderable;
     private final Renderable leavesRenderable;
     private final Renderable fruitRenderable;
-    private final Consumer<Float> increaseAvatarsEnergy;
+    private final Consumer<Float> fruitStrategy;
     private final List<Block> trunk;
     private final List<Block> leaves;
     private final List<GameObject> fruits;
     private final Random rand;
 
-    public Tree(Vector2 topLeftCorner, Vector2 dimensions, Renderable trunkRenderable,
-                Renderable leafRenderable, Renderable fruitRenderable, Consumer<Float> increaseAvatarsEnergy) {
-        super(topLeftCorner, dimensions, null);
+    public Tree(Vector2 topLeftCorner, Renderable trunkRenderable,
+                Renderable leafRenderable, Renderable fruitRenderable, Consumer<Float> fruitStrategy) {
         this.topLeftCorner = topLeftCorner;
         this.trunkRenderable = trunkRenderable;
         this.leavesRenderable = leafRenderable;
         this.fruitRenderable = fruitRenderable;
-        this.increaseAvatarsEnergy = increaseAvatarsEnergy;
+        this.fruitStrategy = fruitStrategy;
         this.rand = new Random();
         this.trunk = new ArrayList<>();
         this.leaves = new ArrayList<>();
@@ -52,7 +51,7 @@ public class Tree extends GameObject {
             if(rand.nextFloat() < 0.3) {
                 Vector2 blockPosition = leaf.getTopLeftCorner();
                 GameObject fruit = new Fruit(blockPosition, new Vector2(
-                        (float) LEAF_SIZE, (float) LEAF_SIZE), fruitRenderable, increaseAvatarsEnergy);
+                        (float) LEAF_SIZE, (float) LEAF_SIZE), fruitRenderable, fruitStrategy);
                 leaf.renderer().setRenderable(null);
                 fruit.setTag(FRUIT_NAME);
                 fruits.add(fruit);

@@ -41,7 +41,7 @@ public class Flora {
         for (int x = startX; x <= endX; x += Block.SIZE) {
             if(this.rand.nextFloat() < 0.1){
                 Vector2 treePosition = new Vector2(x, groundHeightAt.apply((float)x) - Block.SIZE);
-                Tree tree = new Tree(treePosition, new Vector2(Block.SIZE, Block.SIZE), this.trunkRenderable,
+                Tree tree = new Tree(treePosition, this.trunkRenderable,
                         this.leafRenderable, this.fruitRenderable, this.fruitStrategy);
                 trees.add(tree);
             }
