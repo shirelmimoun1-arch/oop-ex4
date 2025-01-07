@@ -165,6 +165,13 @@ public class Avatar extends GameObject {
         System.out.println("energy: " + this.energy);
 
     }
+
+    @Override
+    public boolean shouldCollideWith(GameObject other) {
+        return other.getTag().startsWith("trunk") || other.getTag().equals(Tree.FRUIT_NAME)
+                || other.getTag().equals(Terrain.BLOCK_TAG);
+    }
+
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);

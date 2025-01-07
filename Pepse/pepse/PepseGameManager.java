@@ -7,6 +7,7 @@ import danogl.gui.ImageReader;
 import danogl.gui.SoundReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.WindowController;
+import danogl.gui.rendering.Camera;
 import danogl.gui.rendering.TextRenderable;
 import danogl.util.Vector2;
 import pepse.world.*;
@@ -56,11 +57,18 @@ public class PepseGameManager extends GameManager {
          gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
 
          float AvatarXPosition = windowController.getWindowDimensions().x()*0.5f;
-         this.avatar = new Avatar(new Vector2(AvatarXPosition,
-                 terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET),
-                 inputListener, imageReader);
+         Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
+                 terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET);
+         this.avatar = new Avatar(initialAvatarLocation, inputListener, imageReader);
          avatar.setTag(AVATAR_NAME);
          gameObjects().addGameObject(avatar, Layer.DEFAULT);
+
+         Vector2 deltaRelativeToObject = new Vector2(windowController.getWindowDimensions().x() * 0.5f -
+                 initialAvatarLocation.x(),
+                 windowController.getWindowDimensions().y() * 0.5f - initialAvatarLocation.y());
+        setCamera(new Camera(avatar, deltaRelativeToObject,
+                windowController.getWindowDimensions(),
+                windowController.getWindowDimensions()));
 
         TextRenderable energyUiText = new TextRenderable("");
         this.energyUi = new EnergyUi(Vector2.ZERO, new Vector2(100, 100), energyUiText,
@@ -74,7 +82,7 @@ public class PepseGameManager extends GameManager {
                 gameObjects().addGameObject(block, Layer.DEFAULT);
             }
             for (Block leaf: tree.getLeaves()){
-                gameObjects().addGameObject(leaf, Layer.BACKGROUND);
+                gameObjects().addGameObject(leaf, Layer.DEFAULT);
             }
             for (GameObject fruit : tree.getFruits()){
                 gameObjects().addGameObject(fruit, Layer.DEFAULT);
