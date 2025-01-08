@@ -11,15 +11,15 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Terrain {
+    public static final float HORIZONTAL_FACTOR = (float) 2 / 3;
     private static final int TERRAIN_DEPTH = 20;
-    //public static final String SURFACE_BLOCK_TAG = "surface block";
     public static final String BLOCK_TAG = "block";
     private final int groundHeightAtX0;
     private final NoiseGenerator noiseGenerator;
     private static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
 
     public Terrain(Vector2 windowDimensions, int seed) {
-        this.groundHeightAtX0 = (int) (windowDimensions.y() * ((float) 2 / 3));
+        this.groundHeightAtX0 = (int) (windowDimensions.y() * HORIZONTAL_FACTOR);
         this.noiseGenerator = new NoiseGenerator(seed, this.groundHeightAtX0);
     }
 
@@ -29,22 +29,18 @@ public class Terrain {
     }
 
     public List<Block> createInRange(int minX, int maxX) {
-        Renderable renderable = new RectangleRenderable(ColorSupplier.approximateColor(BASE_GROUND_COLOR));
         List<Block> blocksList = new ArrayList<>();
         int startX = (int) Math.floor(minX / (double) Block.SIZE) * Block.SIZE; //startX מותאם למינימום הקרוב ביותר שמתחלק ב-Block.SIZE.
         int endX = (int) Math.ceil(maxX / (double) Block.SIZE) * Block.SIZE; // endX מותאם למקסימום הקרוב ביותר שמתחלק ב-Block.SIZE.
         for (int x = startX; x <= endX; x += Block.SIZE) {
             float groundHeight = (float) Math.floor(groundHeightAt(x) / Block.SIZE) * Block.SIZE;
             for (int i = 0; i < TERRAIN_DEPTH; i++) {
+                Renderable renderable = new RectangleRenderable(
+                        ColorSupplier.approximateColor(BASE_GROUND_COLOR));
                 Vector2 blockPosition = new Vector2(x, groundHeight + i * Block.SIZE);
                 Block block = new Block(blockPosition, renderable);
                 blocksList.add(block);
                 block.setTag(BLOCK_TAG);
-//                if (i == 0) {
-//                    block.setTag(SURFACE_BLOCK_TAG);
-//                } else {
-//                    block.setTag(BLOCK_TAG);
-//                }
             }
         }
         return blocksList;

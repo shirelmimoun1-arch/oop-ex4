@@ -19,7 +19,7 @@ public class Cloud extends GameObject implements AvatarObserver {
     private static final Color BASE_CLOUD_COLOR = new Color(255, 255, 255);
     private static final float CLOUD_SPEED = 100f;
     private static final String CLOUD_TAG = "cloud";
-    private static final String CLOUD_PATH = "assets/cloud.png";
+    private static final String CLOUD_PATH = "assets/cloud.jpeg";
     private final ImageReader imageReader;
     public List<GameObject> rainDrops;
     private BiConsumer<GameObject, Integer> removeRainDrop;
@@ -28,8 +28,10 @@ public class Cloud extends GameObject implements AvatarObserver {
     private GameObject cloud;
 
 
-    public Cloud(ImageReader imageReader, BiConsumer<GameObject, Integer> removeRainDrop, BiConsumer<GameObject, Integer> addRainDrop,Vector2 position) {
-        super(position, new Vector2(Block.SIZE * 6, Block.SIZE * 6), imageReader.readImage(CLOUD_PATH, true));
+    public Cloud(ImageReader imageReader, BiConsumer<GameObject, Integer> removeRainDrop,
+                 BiConsumer<GameObject, Integer> addRainDrop,Vector2 position) {
+        super(position, new Vector2(Block.SIZE * 6, Block.SIZE * 6),
+                imageReader.readImage(CLOUD_PATH, true));
         this.imageReader = imageReader;
         this.removeRainDrop = removeRainDrop;
         this.addRainDrop = addRainDrop;
@@ -65,12 +67,14 @@ public class Cloud extends GameObject implements AvatarObserver {
         );
     }
 
-    private void createRain(Vector2 cloudPlace, ImageReader imageReader, int numDrops, BiConsumer<GameObject, Integer> removeRainDrop) {
+    private void createRain(Vector2 cloudPlace, ImageReader imageReader, int numDrops,
+                            BiConsumer<GameObject, Integer> removeRainDrop) {
         Vector2 cloudPosition = this.getCenter(); // תמיד קבל את המיקום הנוכחי של הענן
         for (int i = 0; i < numDrops; i++) {
             Random random = new Random();
             float randomOffset = random.nextFloat() * 30 - Block.SIZE;
-            Vector2 dropPosition = new Vector2(cloudPosition.x() + randomOffset, cloudPosition.y() + randomOffset);
+            Vector2 dropPosition = new Vector2(cloudPosition.x() + randomOffset,
+                    cloudPosition.y() + randomOffset);
             RainDrop rainDrop = new RainDrop(dropPosition, imageReader);
             this.rainDrops.add(rainDrop);
             addRainDrop.accept(rainDrop, WATER_DROP_LAYER);

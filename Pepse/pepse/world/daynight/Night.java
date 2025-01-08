@@ -12,6 +12,8 @@ import java.awt.*;
 
 public class Night {
     private static final Float MIDNIGHT_OPACITY = 0.5f;
+    private static final Float DAYLIGHT_OPACITY = 0f;
+    private static final Float FACTOR_OF_HALF = 0.5f;
     private static final String NIGHT_TAG = "night";
 
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
@@ -19,11 +21,11 @@ public class Night {
         GameObject night = new GameObject(Vector2.ZERO, windowDimensions, nightRenderable);
         night.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         night.setTag(NIGHT_TAG);
-        new Transition<>(night, night.renderer()::setOpaqueness, 0f, // initial transition value
+        new Transition<>(night, night.renderer()::setOpaqueness, DAYLIGHT_OPACITY, // initial transition value
                 MIDNIGHT_OPACITY,
                 Transition.CUBIC_INTERPOLATOR_FLOAT,
-                cycleLength / 2, // transition fully over half a day
-                Transition.TransitionType.TRANSITION_BACK_AND_FORTH, null);
+                cycleLength*FACTOR_OF_HALF, // transition fully over half a day
+        Transition.TransitionType.TRANSITION_BACK_AND_FORTH, null);
         return night;
     }
 }

@@ -6,7 +6,6 @@ import danogl.components.ScheduledTask;
 import danogl.gui.rendering.Renderable;
 import danogl.util.Vector2;
 import pepse.PepseGameManager;
-
 import java.util.function.Consumer;
 
 public class Fruit extends GameObject {
