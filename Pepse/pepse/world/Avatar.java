@@ -6,10 +6,16 @@ import danogl.gui.ImageReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.rendering.AnimationRenderable;
 import danogl.gui.rendering.ImageRenderable;
+import danogl.gui.rendering.OvalRenderable;
+import danogl.gui.rendering.Renderable;
 import danogl.util.Vector2;
 import pepse.world.trees.Tree;
 
 import java.awt.event.KeyEvent;
+import java.util.List;
+
+import java.util.ArrayList;
+
 
 public class Avatar extends GameObject {
     public static final float MAX_ENERGY = 100;
@@ -41,6 +47,9 @@ public class Avatar extends GameObject {
     private final AnimationRenderable runAnimation;
     private final AnimationRenderable jumpAnimation;
     private boolean isFacingRight = true;
+    private boolean isAvatarJumping = false;
+    private final List<AvatarObserver> observers = new ArrayList<>();
+
 
     public Avatar(Vector2 topLeftCorner, UserInputListener inputListener, ImageReader imageReader) {
         super(topLeftCorner, Vector2.ONES.mult(50),
@@ -76,6 +85,26 @@ public class Avatar extends GameObject {
         return this.energy;
     }
 
+    public boolean isAvatarJumping() {
+        if (getVelocity().y() == 0) {
+            isAvatarJumping = false;
+        } else {
+            isAvatarJumping = true;
+            System.out.println("i jump!");
+        }
+        return isAvatarJumping;
+    }
+
+    public void addObserver(AvatarObserver observer) {
+        this.observers.add(observer);
+    }
+
+    private void notifyObserversJump() {
+        for (AvatarObserver observer : this.observers) {
+            observer.onAvatarJump();
+        }
+    }
+
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
@@ -87,31 +116,37 @@ public class Avatar extends GameObject {
                 transform().setVelocityY(VELOCITY_Y);
                 decreaseEnergy(ENERGY_DECREMENT_JUMP);
                 renderer().setRenderable(jumpAnimation);
-            } if(inputListener.isKeyPressed(KeyEvent.VK_LEFT) &&
+                notifyObserversJump();
+
+            }
+            if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) &&
                     inputListener.isKeyPressed(KeyEvent.VK_RIGHT) &&
-                    getVelocity().y() == 0){
+                    getVelocity().y() == 0) {
                 increaseEnergy(ENERGY_INCREMENT);
                 renderer().setRenderable(idleAnimation);
                 System.out.println("energy: " + this.energy);
-            } if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
+            }
+            if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel = -VELOCITY_X;
                 manageRight();
-            } if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >=
+            }
+            if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel += VELOCITY_X;
                 manageLeft();
             }
             transform().setVelocityX(xVel);
-        } if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
+        }
+        if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
             increaseEnergy(ENERGY_INCREMENT);
             renderer().setRenderable(idleAnimation);
-            System.out.println("energy: " + this.energy);
+            //System.out.println("energy: " + this.energy);
         }
     }
 
-    private void manageLeft(){
-        if(getVelocity().y() == 0){
+    private void manageLeft() {
+        if (getVelocity().y() == 0) {
             decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
         }
         renderer().setRenderable(runAnimation);
@@ -121,8 +156,8 @@ public class Avatar extends GameObject {
         }
     }
 
-    private void manageRight(){
-        if(getVelocity().y() == 0){
+    private void manageRight() {
+        if (getVelocity().y() == 0) {
             decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
         }
         renderer().setRenderable(runAnimation);
@@ -153,7 +188,7 @@ public class Avatar extends GameObject {
         if (this.energy > MAX_ENERGY) {
             this.energy = MAX_ENERGY;
         }
-        System.out.println("energy: " + this.energy);
+        //System.out.println("energy: " + this.energy);
 
     }
 
@@ -162,9 +197,10 @@ public class Avatar extends GameObject {
         if (this.energy < MIN_ENERGY) {
             this.energy = MIN_ENERGY;
         }
-        System.out.println("energy: " + this.energy);
+        //System.out.println("energy: " + this.energy);
 
     }
+
 
     @Override
     public boolean shouldCollideWith(GameObject other) {
@@ -175,8 +211,9 @@ public class Avatar extends GameObject {
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);
-        if(other.getTag().equals(Terrain.BLOCK_TAG)){
+        if (other.getTag().equals(Terrain.BLOCK_TAG)) {
             this.transform().setVelocityY(0);
+            this.isAvatarJumping = false;
         }
 //        if(other.getTag().equals(Tree.FRUIT_NAME)){
 //            increaseEnergy(ENERGY_INCREMENT_FRUIT);

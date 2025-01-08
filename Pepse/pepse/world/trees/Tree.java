@@ -70,7 +70,7 @@ public class Tree {
     }
 
     private void createLeaves() {
-        Vector2 centerLeavesHeight = trunk.getLast().getCenter();
+        Vector2 centerLeavesHeight = trunk.get(trunk.size() - 1).getCenter();
         for (int x = -LEAVES_RADIUS; x <= LEAVES_RADIUS; x++){
             for (int y = -LEAVES_RADIUS; y <= LEAVES_RADIUS; y++){
                 if (rand.nextFloat() < 0.5) {

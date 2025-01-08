@@ -12,7 +12,7 @@ import java.util.List;
 
 public class Terrain {
     private static final int TERRAIN_DEPTH = 20;
-    public static final String SURFACE_BLOCK_TAG = "surface block";
+    //public static final String SURFACE_BLOCK_TAG = "surface block";
     public static final String BLOCK_TAG = "block";
     private final int groundHeightAtX0;
     private final NoiseGenerator noiseGenerator;
