@@ -58,14 +58,18 @@ public class Tree {
     private void createFruit() {
         for (Block leaf : leaves) {
             if(rand.nextFloat() < 0.3) {
-                Renderable fruitRenderable = new OvalRenderable(ColorSupplier.approximateColor(FRUIT_COLOR));
-                Vector2 fruitPosition = leaf.getCenter();
-                GameObject fruit = new Fruit(fruitPosition, new Vector2(LEAF_SIZE, LEAF_SIZE),
-                        fruitRenderable, fruitStrategy);
-                leaf.renderer().setRenderable(null);
-                fruit.setTag(FRUIT_NAME);
-                fruits.add(fruit);
+                System.out.println(LEAVES_RADIUS*0.5);
+                if (leaf.getCenter().x() < treePosition.x() - Block.SIZE ||
+                        leaf.getCenter().x() > treePosition.x() + Block.SIZE) {
+                    Renderable fruitRenderable = new OvalRenderable(ColorSupplier.approximateColor(FRUIT_COLOR));
+                    Vector2 fruitPosition = leaf.getTopLeftCorner();
+                    GameObject fruit = new Fruit(fruitPosition, new Vector2(LEAF_SIZE, LEAF_SIZE),
+                            fruitRenderable, fruitStrategy);
+                    leaf.renderer().setRenderable(null);
+                    fruit.setTag(FRUIT_NAME);
+                    fruits.add(fruit);
 //                addObject.accept(fruit, Layer.STATIC_OBJECTS);
+                }
             }
         }
     }
