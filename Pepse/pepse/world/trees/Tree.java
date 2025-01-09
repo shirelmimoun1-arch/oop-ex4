@@ -37,7 +37,7 @@ public class Tree {
     private final List<Block> leaves;
     private final List<GameObject> fruits;
     private final Random rand;
-    private final BiConsumer<GameObject, Integer> addObject;
+//    private final BiConsumer<GameObject, Integer> addObject;
 //    private final BiConsumer<GameObject, Integer> removeObject;
 
     public Tree(Vector2 topLeftCorner, Consumer<Float> fruitStrategy,
@@ -46,7 +46,7 @@ public class Tree {
         this.topLeftCorner = topLeftCorner;
         this.fruitStrategy = fruitStrategy;
         this.rand = rand;
-        this.addObject = addObject;
+//        this.addObject = addObject;
 //        this.removeObject = removeObject;
         this.trunk = new ArrayList<>();
         this.leaves = new ArrayList<>();
@@ -66,7 +66,7 @@ public class Tree {
                 leaf.renderer().setRenderable(null);
                 fruit.setTag(FRUIT_NAME);
                 fruits.add(fruit);
-                addObject.accept(fruit, Layer.STATIC_OBJECTS);
+//                addObject.accept(fruit, Layer.STATIC_OBJECTS);
             }
         }
     }
@@ -79,7 +79,7 @@ public class Tree {
             Block trunkBlock = new Block(blockPosition, trunkRenderable);
             trunkBlock.setTag(TRUNK_BLOCK_NAME);
             trunk.add(trunkBlock);
-            addObject.accept(trunkBlock, Layer.STATIC_OBJECTS);
+//            addObject.accept(trunkBlock, Layer.STATIC_OBJECTS);
         }
     }
 
@@ -96,7 +96,7 @@ public class Tree {
                     leafBlock.setDimensions(new Vector2(LEAF_SIZE, LEAF_SIZE));
                     leafBlock.setTag(LEAF_BLOCK_NAME);
                     leaves.add(leafBlock);
-                    addObject.accept(leafBlock, Layer.STATIC_OBJECTS);
+//                    addObject.accept(leafBlock, Layer.STATIC_OBJECTS);
                     scheduledLeafsTransitions(leafBlock);
                 }
             }
@@ -129,5 +129,17 @@ public class Tree {
                 Transition.TransitionType.TRANSITION_BACK_AND_FORTH, // Choose appropriate ENUM value
                 null
         );
+    }
+
+    public List<Block> getLeaves() {
+        return leaves;
+    }
+
+    public List<Block> getTrunk() {
+        return trunk;
+    }
+
+    public List<GameObject> getFruits() {
+        return fruits;
     }
 }

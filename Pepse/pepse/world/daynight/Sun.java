@@ -7,6 +7,7 @@ import danogl.gui.rendering.OvalRenderable;
 import danogl.gui.rendering.Renderable;
 import danogl.util.Vector2;
 import pepse.util.ColorSupplier;
+import pepse.world.Terrain;
 
 import java.awt.*;
 
@@ -15,10 +16,11 @@ public class Sun {
     private static final String SUN_TAG = "sun";
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         Renderable sunRenderable = new OvalRenderable(ColorSupplier.approximateColor(Color.YELLOW));
-        float sunRadius= windowDimensions.x()*0.1f;
+        float sunRadius = windowDimensions.x()*0.1f;
         Vector2 sunDimensions = new Vector2( sunRadius, sunRadius);
         GameObject sun = new GameObject(Vector2.ZERO, sunDimensions,sunRenderable);
-        Vector2 initialSunCenter = windowDimensions.mult(0.5f);
+        Vector2 initialSunCenter = new Vector2(windowDimensions.x()/2,
+                windowDimensions.y() * Terrain.HORIZONTAL_FACTOR);
         sun.setCenter(initialSunCenter);
         sun.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         Vector2 cycleCenter = new Vector2(windowDimensions.y()/2, 0);
