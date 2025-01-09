@@ -177,6 +177,13 @@ public class PepseGameManager extends GameManager {
         float frameMaxX = avatar.getCenter().x() + halfOfWindowWidth;
 
         if (localWorldMax < frameMaxX){ // move right
+            generateObjectsInRange((int)localWorldMax, (int)localWorldMax + BUFFER);
+            localWorldMax += BUFFER;
+            localWorldMin += BUFFER;
+            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
+
+        }
+        if (frameMinX < localWorldMin){ // move left
             System.out.println("halfOfWindowDimensions : " + halfOfWindowWidth);
             System.out.println("WindowDimensions : " + windowDimensions.x());
             System.out.println("avatar placement : " + avatar.getCenter().x());
@@ -184,16 +191,9 @@ public class PepseGameManager extends GameManager {
             System.out.println("frameMaxX : "+frameMaxX);
             System.out.println("localWorldMin : "+ localWorldMin);
             System.out.println("localWorldMax : "+ localWorldMax);
-            generateObjectsInRange((int)localWorldMax, (int)localWorldMax + BUFFER);
-            localWorldMax += BUFFER;
-            localWorldMin -= BUFFER;
-            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
-
-        }
-        if (frameMinX < localWorldMin){ // move left
             generateObjectsInRange((int)localWorldMin - BUFFER, (int)localWorldMin);
             localWorldMin -= BUFFER;
-            localWorldMax += BUFFER;
+            localWorldMax -= BUFFER;
             removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
         }
     }
