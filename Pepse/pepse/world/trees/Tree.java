@@ -58,7 +58,7 @@ public class Tree {
     private void createFruit() {
         for (Block leaf : leaves) {
             if(rand.nextFloat() < 0.3) {
-                System.out.println(LEAVES_RADIUS*0.5);
+                //System.out.println(LEAVES_RADIUS*0.5);
                 if (leaf.getCenter().x() < treePosition.x() - Block.SIZE ||
                         leaf.getCenter().x() > treePosition.x() + Block.SIZE) {
                     Renderable fruitRenderable = new OvalRenderable(ColorSupplier.approximateColor(FRUIT_COLOR));
