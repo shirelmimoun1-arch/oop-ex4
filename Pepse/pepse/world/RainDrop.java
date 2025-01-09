@@ -11,12 +11,15 @@ public class RainDrop extends GameObject {
     public static final float FALL_VELOCITY = 200f;
     public static final String DROP_RAIN_TAG = "rainDrop";
     private static final String DROP_IMAGE_PATH = "assets/waterdrop.png";
+    private static final int DROP_DIMENSION = 50;
+    private static final Float DROP_PLACE = 40f;
+
 
 
     public RainDrop(Vector2 topLeftCorner, ImageReader imageReader,Vector2 cloudVelocity) {
-        super(topLeftCorner, Vector2.ONES.mult(50), imageReader.readImage(DROP_IMAGE_PATH,
+        super(topLeftCorner, Vector2.ONES.mult(DROP_DIMENSION), imageReader.readImage(DROP_IMAGE_PATH,
                 true));
-        float randomXVelocity = cloudVelocity.x() + (new Random()).nextFloat() * 50 - 25;
+        float randomXVelocity = cloudVelocity.x() + (new Random()).nextFloat() * DROP_PLACE -  DROP_PLACE /2;
         setVelocity(new Vector2(randomXVelocity, FALL_VELOCITY));
         transform().setVelocityY(FALL_VELOCITY);
         this.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);

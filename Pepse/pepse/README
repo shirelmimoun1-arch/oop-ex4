@@ -1,6 +1,24 @@
 shirlel25,talia3
 325000057,211449483
 
+1. Trees:
+
+
+
+
+2.Cloud:
+We create a class for the cloud. the cloud is observer of the avatar do the cloud is know when the avatar is jump
+we send 2 callback in the contractor of the cloud :
+1.gameObjects()::removeGameObject
+2.gameObjects()::addGameObject
+and by this callback the cloud add and erase the drop by the transition function.
+we also create class to the rain drop and its the cloud responsabbilty to add and remove the raindrop according OOP pranciple
+we add image to the raindrop and the cloud so its look nicer
+
+
+
+
+
 4 החל מהשורה הרביעית ענו בקובץ על השאלות הבאות:
 הסבירו על הדרך שבה בחרתם לממש את החבילה trees, התייחסו בתשובתכם לנקודות
 הבאות:
