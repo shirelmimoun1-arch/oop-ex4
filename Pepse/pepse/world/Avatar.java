@@ -6,10 +6,7 @@ import danogl.gui.ImageReader;
 import danogl.gui.UserInputListener;
 import danogl.gui.rendering.AnimationRenderable;
 import danogl.gui.rendering.ImageRenderable;
-import danogl.gui.rendering.OvalRenderable;
-import danogl.gui.rendering.Renderable;
 import danogl.util.Vector2;
-import pepse.world.trees.Tree;
 
 import java.awt.event.KeyEvent;
 import java.util.List;
@@ -46,7 +43,6 @@ public class Avatar extends GameObject {
     private final AnimationRenderable runAnimation;
     private final AnimationRenderable jumpAnimation;
     private boolean isFacingRight = true;
-    private boolean isAvatarJumping = false;
     private final List<AvatarObserver> observers = new ArrayList<>();
 
     /**
