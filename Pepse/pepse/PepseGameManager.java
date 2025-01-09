@@ -46,7 +46,7 @@ public class PepseGameManager extends GameManager {
                                UserInputListener inputListener, WindowController windowController) {
         super.initializeGame(imageReader, soundReader, inputListener, windowController);
         this.windowDimensions = windowController.getWindowDimensions();
-//        windowController.setTargetFramerate(60);  // שינוי קצב הפריימים ל־60 פריימים לשנייה
+
         manageLayerCollision();
 
         GameObject sky = Sky.create(windowDimensions);
@@ -63,6 +63,62 @@ public class PepseGameManager extends GameManager {
 
         this.terrain = new Terrain(windowDimensions, globalSeed);
 
+        createAvatar(inputListener, imageReader);
+
+//        float AvatarXPosition = windowDimensions.x() * FACTOR_OF_HALF;
+//        this.avatar = new Avatar(Vector2.ZERO, inputListener, imageReader);
+//        Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
+//                terrain.groundHeightAt(AvatarXPosition) - AVATAR_Y_POSITION_OFFSET);
+//        this.avatar.setCenter(initialAvatarLocation);
+//        avatar.setTag(AVATAR_NAME);
+//        gameObjects().addGameObject(avatar, Layer.DEFAULT);
+
+//        Vector2 deltaRelativeToObject = new Vector2(windowDimensions.x() *
+//                FACTOR_OF_HALF - initialAvatarLocation.x(),
+//                windowDimensions.y() * FACTOR_OF_HALF - initialAvatarLocation.y());
+//        setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
+
+        createCloud(imageReader,windowController);
+
+        createUiText();
+
+//        Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
+//                windowDimensions.y() * CLOUD_POSITION_FACTOR);
+//        Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
+//                cloudPosition);
+//        gameObjects().addGameObject(cloud, Layer.BACKGROUND);
+//        cloud.moveCloud(windowController,camera());
+//        avatar.addObserver(cloud);
+
+        //cloud from block:
+//        this.cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject);
+//        Vector2 screenDimensions = windowController.getWindowDimensions();
+//        List<Block> cloudBlocks = this.cloud.createCloudOutsideLeft(screenDimensions);
+//        for (Block block : cloudBlocks) {
+//            gameObjects().addGameObject(block, CLOUD_LAYER);
+//        }
+//
+//        this.cloud.moveCloud(cloudBlocks, windowController);
+//        avatar.addObserver(cloud);
+
+
+//        TextRenderable energyUiText = new TextRenderable("");
+//        EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
+//                new Vector2(ENERGY_RENDERER_SIZE, ENERGY_RENDERER_SIZE), energyUiText,
+//                avatar::getEnergy); // make it at the top left of the camera
+//        energyUi.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
+//        gameObjects().addGameObject(energyUi, Layer.UI);
+
+        this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
+                gameObjects()::addGameObject, gameObjects()::removeGameObject);
+
+        float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
+        this.localWorldMin = avatar.getCenter().x() - halfOfWindowWidth - BUFFER;
+        this.localWorldMax= avatar.getCenter().x() + halfOfWindowWidth + BUFFER;
+        generateObjectsInRange((int) localWorldMin, (int) localWorldMax);
+    }
+
+    private void createAvatar(UserInputListener inputListener,ImageReader imageReader){
         float AvatarXPosition = windowDimensions.x() * FACTOR_OF_HALF;
         this.avatar = new Avatar(Vector2.ZERO, inputListener, imageReader);
         Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
@@ -76,6 +132,9 @@ public class PepseGameManager extends GameManager {
                 windowDimensions.y() * FACTOR_OF_HALF - initialAvatarLocation.y());
         setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
 
+
+    }
+    private void createCloud(ImageReader imageReader,WindowController windowController){
         Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
                 windowDimensions.y() * CLOUD_POSITION_FACTOR);
         Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
@@ -83,34 +142,15 @@ public class PepseGameManager extends GameManager {
         gameObjects().addGameObject(cloud, Layer.BACKGROUND);
         cloud.moveCloud(windowController,camera());
         avatar.addObserver(cloud);
+    }
 
-        //cloud from block:
-
-//        this.cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject);
-//        Vector2 screenDimensions = windowController.getWindowDimensions();
-//        List<Block> cloudBlocks = this.cloud.createCloudOutsideLeft(screenDimensions);
-//        for (Block block : cloudBlocks) {
-//            gameObjects().addGameObject(block, CLOUD_LAYER);
-//        }
-//
-//        this.cloud.moveCloud(cloudBlocks, windowController);
-//        avatar.addObserver(cloud);
-
-
+    private  void createUiText(){
         TextRenderable energyUiText = new TextRenderable("");
         EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
                 new Vector2(ENERGY_RENDERER_SIZE, ENERGY_RENDERER_SIZE), energyUiText,
                 avatar::getEnergy); // make it at the top left of the camera
         energyUi.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         gameObjects().addGameObject(energyUi, Layer.UI);
-
-        this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
-                gameObjects()::addGameObject, gameObjects()::removeGameObject);
-
-        float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
-        this.localWorldMin = avatar.getCenter().x() - halfOfWindowWidth - BUFFER;
-        this.localWorldMax= avatar.getCenter().x() + halfOfWindowWidth + BUFFER;
-        generateObjectsInRange((int) localWorldMin, (int) localWorldMax);
     }
 
     private void manageLayerCollision(){
