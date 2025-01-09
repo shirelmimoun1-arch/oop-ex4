@@ -11,13 +11,21 @@ import pepse.world.Terrain;
 
 import java.awt.*;
 
+/**
+ * Represents the sun - moves across the sky and changes its position.
+ */
 public class Sun {
     private static final Float MIDNIGHT_OPACITY = 360f;
     private static final String SUN_TAG = "sun";
     private static final Float RADIUS_FACTOR = 0.1f;
     private static final Float SUN_CENTER_FACTOR = 1/3f;
 
-
+    /**
+     * Creates the sun game object.
+     * @param windowDimensions - the dimensions of the screen.
+     * @param cycleLength - how long does it take the sun to go around the screen.
+     * @return the sun game object.
+     */
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         Renderable sunRenderable = new OvalRenderable(ColorSupplier.approximateColor(Color.YELLOW));
         float sunRadius = windowDimensions.x()*RADIUS_FACTOR;
@@ -27,8 +35,7 @@ public class Sun {
                 windowDimensions.y() * Terrain.HORIZONTAL_FACTOR);
         sun.setCenter(initialSunCenter);
         sun.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
-        Vector2 cycleCenter = new Vector2(windowDimensions.x()/2,windowDimensions.y()*SUN_CENTER_FACTOR );
-//        Vector2 cycleCenter = new Vector2(windowDimensions.y()/2, 0);
+        Vector2 cycleCenter = new Vector2(windowDimensions.x()/2,windowDimensions.y()*SUN_CENTER_FACTOR);
         sun.setTag(SUN_TAG);
         new Transition<>(sun,(Float angle) -> sun.setCenter(initialSunCenter.subtract(cycleCenter)
                 .rotated(angle).add(cycleCenter)), 0f, // initial transition value

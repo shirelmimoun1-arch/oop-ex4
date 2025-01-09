@@ -8,6 +8,7 @@ import danogl.util.Vector2;
 import pepse.PepseGameManager;
 import java.util.function.Consumer;
 
+
 public class Fruit extends GameObject {
     private final Renderable renderable;
     private final Consumer<Float> increaseAvatarsEnergy;

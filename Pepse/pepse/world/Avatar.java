@@ -18,8 +18,6 @@ import java.util.ArrayList;
 
 
 public class Avatar extends GameObject {
-    public static final float MAX_ENERGY = 100;
-
     private static final String IDLE_IMAGE_0_PATH = "assets/idle_0.png";
     private static final String IDLE_IMAGE_1_PATH = "assets/idle_1.png";
     private static final String IDLE_IMAGE_2_PATH = "assets/idle_2.png";
@@ -39,6 +37,7 @@ public class Avatar extends GameObject {
     private static final float GRAVITY = 600;
     private final UserInputListener inputListener;
     private float energy;
+    private static final float MAX_ENERGY = 100;
     private static final float MIN_ENERGY = 0;
     private static final float ENERGY_INCREMENT = 1;
     private static final float ENERGY_DECREMENT_LEFT_RIGHT = 0.5f;
@@ -50,7 +49,13 @@ public class Avatar extends GameObject {
     private boolean isAvatarJumping = false;
     private final List<AvatarObserver> observers = new ArrayList<>();
 
-
+    /**
+     * This function creates an avatar
+     *
+     * @param topLeftCorner - top left corner of the avatar
+     * @param inputListener - input listener for the avatar
+     * @param imageReader   - image reader for the avatar
+     */
     public Avatar(Vector2 topLeftCorner, UserInputListener inputListener, ImageReader imageReader) {
         super(topLeftCorner, Vector2.ONES.mult(50),
                 imageReader.readImage(IDLE_IMAGE_0_PATH, true));
@@ -81,20 +86,20 @@ public class Avatar extends GameObject {
         }, 0.1);
     }
 
+    /**
+     * Getter for the energy of the avatar.
+     *
+     * @return the energy of the avatar.
+     */
     public float getEnergy() {
         return this.energy;
     }
 
-    public boolean isAvatarJumping() {
-        if (getVelocity().y() == 0) {
-            isAvatarJumping = false;
-        } else {
-            isAvatarJumping = true;
-            System.out.println("i jump!");
-        }
-        return isAvatarJumping;
-    }
-
+    /**
+     * Add an observer to the avatar.
+     *
+     * @param observer - observer to add to the avatar
+     */
     public void addObserver(AvatarObserver observer) {
         this.observers.add(observer);
     }
@@ -105,6 +110,10 @@ public class Avatar extends GameObject {
         }
     }
 
+    /**
+     * Override to update the avatar according to the input.
+     * @param deltaTime The time elapsed, in seconds, since the last frame.
+     */
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
@@ -117,25 +126,27 @@ public class Avatar extends GameObject {
                 decreaseEnergy(ENERGY_DECREMENT_JUMP);
                 renderer().setRenderable(jumpAnimation);
                 notifyObserversJump();
-
             }
             if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) &&
                     inputListener.isKeyPressed(KeyEvent.VK_RIGHT) &&
-                    getVelocity().y() == 0){
+                    getVelocity().y() == 0) {
                 increaseEnergy(ENERGY_INCREMENT);
                 renderer().setRenderable(idleAnimation);
                 System.out.println("energy: " + this.energy);
-            } if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
+            }
+            if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel = -VELOCITY_X;
                 manageRight();
-            } if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >=
+            }
+            if (inputListener.isKeyPressed(KeyEvent.VK_RIGHT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
                 xVel += VELOCITY_X;
                 manageLeft();
             }
             transform().setVelocityX(xVel);
-        } if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
+        }
+        if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
             increaseEnergy(ENERGY_INCREMENT);
             renderer().setRenderable(idleAnimation);
             //System.out.println("energy: " + this.energy);
@@ -164,13 +175,17 @@ public class Avatar extends GameObject {
         }
     }
 
+    /**
+     * Increase the energy of the avatar.
+     *
+     * @param increment - the amount to increase the energy by
+     */
     public void increaseEnergy(float increment) {
         this.energy += increment;
         if (this.energy > MAX_ENERGY) {
             this.energy = MAX_ENERGY;
         }
         //System.out.println("energy: " + this.energy);
-
     }
 
     private void decreaseEnergy(float decrement) {
@@ -179,7 +194,6 @@ public class Avatar extends GameObject {
             this.energy = MIN_ENERGY;
         }
         //System.out.println("energy: " + this.energy);
-
     }
 
 //    @Override
@@ -188,6 +202,14 @@ public class Avatar extends GameObject {
 //                other.getTag().equals(Tree.FRUIT_NAME) || other.getTag().equals(Tree.TRUNK_BLOCK_NAME);
 //    }
 
+    /**
+     * Override to handle collision with other game objects.
+     *
+     * @param other     The GameObject with which a collision occurred.
+     * @param collision Information regarding this collision.
+     *                  A reasonable elastic behavior can be achieved with:
+     *                  setVelocity(getVelocity().flipped(collision.getNormal()));
+     */
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);

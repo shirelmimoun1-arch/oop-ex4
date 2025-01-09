@@ -10,25 +10,44 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * Terrain for the game.
+ */
 public class Terrain {
     public static final float HORIZONTAL_FACTOR = (float) 2 / 3;
-    private static final int TERRAIN_DEPTH = 20;
     public static final String GROUND_TAG = "ground";
 //    public static final String SURFACE_BLOCK_TAG = "surface block";
+    private static final int TERRAIN_DEPTH = 20;
     private final int groundHeightAtX0;
     private final NoiseGenerator noiseGenerator;
     private static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
 
+    /**
+     * Constructor for Terrain object.
+     * @param windowDimensions - dimensions of the window.
+     * @param seed - seed for the noise generator.
+     */
     public Terrain(Vector2 windowDimensions, int seed) {
         this.groundHeightAtX0 = (int) (windowDimensions.y() * HORIZONTAL_FACTOR);
         this.noiseGenerator = new NoiseGenerator(seed, this.groundHeightAtX0);
     }
 
+    /**
+     * Calculates the ground height at a given x coordinate.
+     * @param x - x coordinate.
+     * @return - ground height at x coordinate.
+     */
     public float groundHeightAt(float x) {
         float noise = (float) noiseGenerator.noise(x, Block.SIZE * 7);
         return groundHeightAtX0 + noise;
     }
 
+    /**
+     * Creates a list of blocks within a given range.
+     * @param minX - minimum x coordinate.
+     * @param maxX - maximum x coordinate.
+     * @return - list of blocks in the given range.
+     */
     public List<Block> createInRange(int minX, int maxX) {
         List<Block> blocksList = new ArrayList<>();
         int startX = (int) Math.floor(minX / (double) Block.SIZE) * Block.SIZE;

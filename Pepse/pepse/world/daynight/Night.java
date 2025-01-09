@@ -10,12 +10,21 @@ import pepse.util.ColorSupplier;
 
 import java.awt.*;
 
+/**
+ * Represents the night - changes its opacity.
+ */
 public class Night {
     private static final Float MIDNIGHT_OPACITY = 0.5f;
     private static final Float DAYLIGHT_OPACITY = 0f;
     private static final Float FACTOR_OF_HALF = 0.5f;
     private static final String NIGHT_TAG = "night";
 
+    /**
+     * Creates the night game object.
+     * @param windowDimensions - the dimensions of the screen.
+     * @param cycleLength - how long does the night take.
+     * @return the night game object.
+     */
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         Renderable nightRenderable = new RectangleRenderable(ColorSupplier.approximateColor(Color.BLACK));
         GameObject night = new GameObject(Vector2.ZERO, windowDimensions, nightRenderable);

@@ -6,7 +6,9 @@ import danogl.gui.ImageReader;
 import danogl.util.Vector2;
 import java.util.Random;
 
-
+/**
+ * Represents one rain drop object in the game.
+ */
 public class RainDrop extends GameObject {
     public static final float FALL_VELOCITY = 200f;
     public static final String DROP_RAIN_TAG = "rainDrop";
@@ -15,7 +17,12 @@ public class RainDrop extends GameObject {
     private static final Float DROP_PLACE = 40f;
 
 
-
+    /**
+     * Constructor for RainDrop object.
+     * @param topLeftCorner - position of the rain drop.
+     * @param imageReader - image reader for the rain drop.
+     * @param cloudVelocity - velocity of the cloud the rainDrop falling from.
+     */
     public RainDrop(Vector2 topLeftCorner, ImageReader imageReader,Vector2 cloudVelocity) {
         super(topLeftCorner, Vector2.ONES.mult(DROP_DIMENSION), imageReader.readImage(DROP_IMAGE_PATH,
                 true));

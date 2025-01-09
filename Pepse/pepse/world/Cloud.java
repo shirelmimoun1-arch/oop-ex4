@@ -9,12 +9,12 @@ import danogl.gui.rendering.Camera;
 import danogl.util.Vector2;
 
 import java.awt.*;
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Random;
 import java.util.function.BiConsumer;
 
-
+/**
+ * Represents a cloud in the game.
+ */
 public class Cloud extends GameObject implements AvatarObserver {
     private static final Color BASE_CLOUD_COLOR = new Color(255, 255, 255);
     private static final float CLOUD_SPEED = 100f;
@@ -22,7 +22,6 @@ public class Cloud extends GameObject implements AvatarObserver {
     private static final String CLOUD_TAG = "cloud";
     private static final String CLOUD_PATH = "assets/cloud.png";
     private final ImageReader imageReader;
-    public List<GameObject> rainDrops;
     private final BiConsumer<GameObject, Integer> removeRainDrop;
     private final BiConsumer<GameObject, Integer> addRainDrop;
     private static final int WATER_DROP_LAYER = -10;
@@ -31,6 +30,13 @@ public class Cloud extends GameObject implements AvatarObserver {
     private static final Float TIME_OF_RAIN = 2f;
 
 
+    /**
+     * Constructor for Cloud object.
+     * @param imageReader - image reader for the cloud.
+     * @param removeRainDrop - Callback to remove rain drop from the game with specific layer.
+     * @param addRainDrop - Callback to add rain drop to the game with specific layer.
+     * @param position - position of the cloud.
+     */
     public Cloud(ImageReader imageReader, BiConsumer<GameObject, Integer> removeRainDrop,
                  BiConsumer<GameObject, Integer> addRainDrop,Vector2 position) {
         super(position, new Vector2(Block.SIZE * SIZE_CLOUD_IN_BLOCK, Block.SIZE * SIZE_CLOUD_IN_BLOCK),
@@ -38,13 +44,17 @@ public class Cloud extends GameObject implements AvatarObserver {
         this.imageReader = imageReader;
         this.removeRainDrop = removeRainDrop;
         this.addRainDrop = addRainDrop;
-        this.rainDrops = new ArrayList<>();
         this.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         this.setTag(CLOUD_TAG);
 
     }
 
 
+    /**
+     * Move the cloud in the game.
+     * @param windowController - window controller for the game.
+     * @param camera -The camera of the game.
+     */
     public void moveCloud(WindowController windowController, Camera camera) {
         float screenWidth = windowController.getWindowDimensions().x();
         float startX = camera.getTopLeftCorner().x();
@@ -72,7 +82,6 @@ public class Cloud extends GameObject implements AvatarObserver {
                     cloudPosition.x() + randomOffset,
                     cloudPosition.y() + randomOffset);
             RainDrop rainDrop = new RainDrop(dropPosition, imageReader,cloudVelocity);
-            this.rainDrops.add(rainDrop);
             addRainDrop.accept(rainDrop, WATER_DROP_LAYER);
             new Transition<>(
                     rainDrop,
@@ -82,21 +91,20 @@ public class Cloud extends GameObject implements AvatarObserver {
                     Transition.LINEAR_INTERPOLATOR_FLOAT,
                     TIME_OF_RAIN,
                     Transition.TransitionType.TRANSITION_ONCE,
-                    () -> {
-                        rainDrops.remove(rainDrop);
-                        removeRainDrop.accept(rainDrop, WATER_DROP_LAYER);
-                    }
+                    () -> removeRainDrop.accept(rainDrop, WATER_DROP_LAYER)
             );
         }
     }
 
-
+    /**
+     * Called when the avatar jumps.
+     */
     @Override
     public void onAvatarJump() {
         Random random = new Random();
         int randomNumberForRain = random.nextInt(MIN_NUM_DROPS, MAX_NUM_DROPS);
         createRain(this.imageReader, randomNumberForRain, this.removeRainDrop);
-        System.out.println("The avatar jumped!");
+        //System.out.println("The avatar jumped!");
     }
 
 

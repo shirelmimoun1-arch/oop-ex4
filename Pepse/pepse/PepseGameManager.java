@@ -144,7 +144,7 @@ public class PepseGameManager extends GameManager {
         avatar.addObserver(cloud);
     }
 
-    private  void createUiText(){
+    private void createUiText(){
         TextRenderable energyUiText = new TextRenderable("");
         EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
                 new Vector2(ENERGY_RENDERER_SIZE, ENERGY_RENDERER_SIZE), energyUiText,

@@ -61,7 +61,8 @@ public class Tree {
                 //System.out.println(LEAVES_RADIUS*0.5);
                 if (leaf.getCenter().x() < treePosition.x() - Block.SIZE ||
                         leaf.getCenter().x() > treePosition.x() + Block.SIZE) {
-                    Renderable fruitRenderable = new OvalRenderable(ColorSupplier.approximateColor(FRUIT_COLOR));
+                    Renderable fruitRenderable = new OvalRenderable
+                            (ColorSupplier.approximateColor(FRUIT_COLOR));
                     Vector2 fruitPosition = leaf.getTopLeftCorner();
                     GameObject fruit = new Fruit(fruitPosition, new Vector2(LEAF_SIZE, LEAF_SIZE),
                             fruitRenderable, fruitStrategy);
