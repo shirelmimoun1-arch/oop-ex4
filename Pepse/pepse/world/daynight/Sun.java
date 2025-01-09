@@ -14,16 +14,20 @@ import java.awt.*;
 public class Sun {
     private static final Float MIDNIGHT_OPACITY = 360f;
     private static final String SUN_TAG = "sun";
+    private static final Float RADIUS_FACTOR = 0.1f;
+    private static final Float SUN_CENTER_FACTOR = 1/3f;
+
+
     public static GameObject create(Vector2 windowDimensions, float cycleLength) {
         Renderable sunRenderable = new OvalRenderable(ColorSupplier.approximateColor(Color.YELLOW));
-        float sunRadius = windowDimensions.x()*0.1f;
+        float sunRadius = windowDimensions.x()*RADIUS_FACTOR;
         Vector2 sunDimensions = new Vector2( sunRadius, sunRadius);
         GameObject sun = new GameObject(Vector2.ZERO, sunDimensions,sunRenderable);
         Vector2 initialSunCenter = new Vector2(windowDimensions.x()/2,
                 windowDimensions.y() * Terrain.HORIZONTAL_FACTOR);
         sun.setCenter(initialSunCenter);
         sun.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
-        Vector2 cycleCenter = new Vector2(windowDimensions.x()/2,windowDimensions.y()*1/3 );
+        Vector2 cycleCenter = new Vector2(windowDimensions.x()/2,windowDimensions.y()*SUN_CENTER_FACTOR );
 //        Vector2 cycleCenter = new Vector2(windowDimensions.y()/2, 0);
         sun.setTag(SUN_TAG);
         new Transition<>(sun,(Float angle) -> sun.setCenter(initialSunCenter.subtract(cycleCenter)

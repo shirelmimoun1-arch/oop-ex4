@@ -10,10 +10,11 @@ import java.awt.*;
 public class SunHalo{
     private static final String SUN_HALO_TAG = "sunHalo";
     private static final Color HALO_COLOR = new Color(255, 255, 0, 20);
+    private static final Float FACTOR_SUN_HALO = 2f;
 
     public static GameObject create(GameObject sun){
         GameObject sunHalo = new GameObject(
-                Vector2.ZERO, sun.getDimensions().mult(2f),
+                Vector2.ZERO, sun.getDimensions().mult(FACTOR_SUN_HALO),
                 new OvalRenderable(HALO_COLOR));
         sunHalo.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         sunHalo.setCenter(sun.getCenter());
