@@ -1,7 +1,6 @@
 package pepse.world.trees;
 
 import danogl.GameObject;
-import danogl.collisions.Layer;
 import danogl.components.ScheduledTask;
 import danogl.components.Transition;
 import danogl.gui.rendering.OvalRenderable;
@@ -31,7 +30,7 @@ public class Tree {
     public static final String TRUNK_BLOCK_NAME = "trunk";
     private static final String LEAF_BLOCK_NAME = "leaf";
     public static final String FRUIT_NAME = "fruit";
-    private final Vector2 topLeftCorner;
+    private final Vector2 treePosition;
     private final Consumer<Float> fruitStrategy;
     private final List<Block> trunk;
     private final List<Block> leaves;
@@ -40,10 +39,10 @@ public class Tree {
 //    private final BiConsumer<GameObject, Integer> addObject;
 //    private final BiConsumer<GameObject, Integer> removeObject;
 
-    public Tree(Vector2 topLeftCorner, Consumer<Float> fruitStrategy,
+    public Tree(Vector2 treePosition, Consumer<Float> fruitStrategy,
                 Random rand, BiConsumer<GameObject, Integer> addObject,
                 BiConsumer<GameObject, Integer> removeObject) {
-        this.topLeftCorner = topLeftCorner;
+        this.treePosition = treePosition;
         this.fruitStrategy = fruitStrategy;
         this.rand = rand;
 //        this.addObject = addObject;
@@ -60,9 +59,9 @@ public class Tree {
         for (Block leaf : leaves) {
             if(rand.nextFloat() < 0.3) {
                 Renderable fruitRenderable = new OvalRenderable(ColorSupplier.approximateColor(FRUIT_COLOR));
-                Vector2 blockPosition = leaf.getTopLeftCorner();
-                GameObject fruit = new Fruit(blockPosition, new Vector2(
-                        (float) LEAF_SIZE, (float) LEAF_SIZE), fruitRenderable, fruitStrategy);
+                Vector2 fruitPosition = leaf.getCenter();
+                GameObject fruit = new Fruit(fruitPosition, new Vector2(LEAF_SIZE, LEAF_SIZE),
+                        fruitRenderable, fruitStrategy);
                 leaf.renderer().setRenderable(null);
                 fruit.setTag(FRUIT_NAME);
                 fruits.add(fruit);
@@ -75,7 +74,7 @@ public class Tree {
         int trunkHeight = MIN_TRUNK_HEIGHT + rand.nextInt(MAX_TRUNK_HEIGHT - MIN_TRUNK_HEIGHT);
         for (int i = 0; i < trunkHeight; i++) {
             Renderable trunkRenderable = new RectangleRenderable(ColorSupplier.approximateColor(TRUNK_COLOR));
-            Vector2 blockPosition = topLeftCorner.add(new Vector2(0, -i * Block.SIZE));
+            Vector2 blockPosition = treePosition.add(new Vector2(0, -i * Block.SIZE));
             Block trunkBlock = new Block(blockPosition, trunkRenderable);
             trunkBlock.setTag(TRUNK_BLOCK_NAME);
             trunk.add(trunkBlock);

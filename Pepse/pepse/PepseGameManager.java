@@ -49,37 +49,35 @@ public class PepseGameManager extends GameManager {
 //        windowController.setTargetFramerate(60);  // שינוי קצב הפריימים ל־60 פריימים לשנייה
         manageLayerCollision();
 
-        GameObject sky = Sky.create(windowController.getWindowDimensions());
+        GameObject sky = Sky.create(windowDimensions);
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
 
-        GameObject night = Night.create(windowController.getWindowDimensions(),DAY_CIRCLE);
+        GameObject night = Night.create(windowDimensions,DAY_CIRCLE);
         gameObjects().addGameObject(night, Layer.FOREGROUND);
 
-        GameObject sun = Sun.create(windowController.getWindowDimensions(), DAY_CIRCLE);
+        GameObject sun = Sun.create(windowDimensions, DAY_CIRCLE);
         gameObjects().addGameObject(sun, Layer.BACKGROUND);
 
         GameObject sunHalo = SunHalo.create(sun);
         gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
 
-        this.terrain = new Terrain(windowController.getWindowDimensions(), globalSeed);
+        this.terrain = new Terrain(windowDimensions, globalSeed);
 
-        float AvatarXPosition = windowController.getWindowDimensions().x() * FACTOR_OF_HALF;
+        float AvatarXPosition = windowDimensions.x() * FACTOR_OF_HALF;
         this.avatar = new Avatar(Vector2.ZERO, inputListener, imageReader);
         Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
-                terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET);
+                terrain.groundHeightAt(AvatarXPosition) - AVATAR_Y_POSITION_OFFSET);
         this.avatar.setCenter(initialAvatarLocation);
         avatar.setTag(AVATAR_NAME);
         gameObjects().addGameObject(avatar, Layer.DEFAULT);
 
-        Vector2 deltaRelativeToObject = new Vector2(windowController.getWindowDimensions().x() *
+        Vector2 deltaRelativeToObject = new Vector2(windowDimensions.x() *
                 FACTOR_OF_HALF - initialAvatarLocation.x(),
-                 windowController.getWindowDimensions().y() * FACTOR_OF_HALF - initialAvatarLocation.y());
-        setCamera(new Camera(avatar, deltaRelativeToObject,
-                windowController.getWindowDimensions(),
-                windowController.getWindowDimensions()));
+                windowDimensions.y() * FACTOR_OF_HALF - initialAvatarLocation.y());
+        setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
 
         Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
-                windowController.getWindowDimensions().y() * CLOUD_POSITION_FACTOR);
+                windowDimensions.y() * CLOUD_POSITION_FACTOR);
         Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
                 cloudPosition);
         gameObjects().addGameObject(cloud, Layer.BACKGROUND);
@@ -131,16 +129,16 @@ public class PepseGameManager extends GameManager {
         }
     }
 
-    private void removeOutOfRangeObjects(int newMinX, int newMaxX) {
+    private void removeOutOfRangeObjects() {
         for(GameObject gameObject : gameObjects().objectsInLayer(Layer.STATIC_OBJECTS)) {
-            if (gameObject.getTopLeftCorner().x() < newMinX ||
-                    gameObject.getTopLeftCorner().x() > newMaxX){
+            if (gameObject.getTopLeftCorner().x() < localWorldMin ||
+                    gameObject.getTopLeftCorner().x() > localWorldMax){
                 gameObjects().removeGameObject(gameObject, Layer.STATIC_OBJECTS);
             }
         }
         for(GameObject gameObject : gameObjects().objectsInLayer(SCENERY_LAYER)) {
-            if (gameObject.getTopLeftCorner().x() < newMinX ||
-                    gameObject.getTopLeftCorner().x() > newMaxX){
+            if (gameObject.getTopLeftCorner().x() < localWorldMin ||
+                    gameObject.getTopLeftCorner().x() > localWorldMax){
                 gameObjects().removeGameObject(gameObject, SCENERY_LAYER);
             }
         }
@@ -180,21 +178,21 @@ public class PepseGameManager extends GameManager {
             generateObjectsInRange((int)localWorldMax, (int)localWorldMax + BUFFER);
             localWorldMax += BUFFER;
             localWorldMin += BUFFER;
-            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
+            removeOutOfRangeObjects();
 
         }
         if (frameMinX < localWorldMin){ // move left
-            System.out.println("halfOfWindowDimensions : " + halfOfWindowWidth);
-            System.out.println("WindowDimensions : " + windowDimensions.x());
-            System.out.println("avatar placement : " + avatar.getCenter().x());
-            System.out.println("frameMinX : "+frameMinX);
-            System.out.println("frameMaxX : "+frameMaxX);
-            System.out.println("localWorldMin : "+ localWorldMin);
-            System.out.println("localWorldMax : "+ localWorldMax);
+//            System.out.println("halfOfWindowDimensions : " + halfOfWindowWidth);
+//            System.out.println("WindowDimensions : " + windowDimensions.x());
+//            System.out.println("avatar placement : " + avatar.getCenter().x());
+//            System.out.println("frameMinX : "+frameMinX);
+//            System.out.println("frameMaxX : "+frameMaxX);
+//            System.out.println("localWorldMin : "+ localWorldMin);
+//            System.out.println("localWorldMax : "+ localWorldMax);
             generateObjectsInRange((int)localWorldMin - BUFFER, (int)localWorldMin);
             localWorldMin -= BUFFER;
             localWorldMax -= BUFFER;
-            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
+            removeOutOfRangeObjects();
         }
     }
 
