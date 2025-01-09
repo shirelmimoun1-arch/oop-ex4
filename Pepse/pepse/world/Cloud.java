@@ -26,6 +26,7 @@ public class Cloud extends GameObject implements AvatarObserver {
     private final BiConsumer<GameObject, Integer> removeRainDrop;
     private final BiConsumer<GameObject, Integer> addRainDrop;
     private static final int WATER_DROP_LAYER = -10;
+    private Vector2 cloudPosition;
 
 
     public Cloud(ImageReader imageReader, BiConsumer<GameObject, Integer> removeRainDrop,
@@ -60,15 +61,15 @@ public class Cloud extends GameObject implements AvatarObserver {
 
     private void createRain(ImageReader imageReader, int numDrops,
                             BiConsumer<GameObject, Integer> removeRainDrop) {
-        Vector2 cloudPosition = this.getTopLeftCorner();
+        //Vector2 cloudPosition = this.getTopLeftCorner();
         Vector2 cloudVelocity = this.getVelocity();
         for (int i = 0; i < numDrops; i++) {
             Random random = new Random();
             float randomOffset = random.nextFloat() * 30 - Block.SIZE;
 //            float randomOffset =0;
             Vector2 dropPosition = new Vector2(
-                    cloudPosition.x() + randomOffset,
-                    cloudPosition.y() + randomOffset);
+                    this.cloudPosition.x() + randomOffset,
+                    this.cloudPosition.y() + randomOffset);
             RainDrop rainDrop = new RainDrop(dropPosition, imageReader,cloudVelocity);
             this.rainDrops.add(rainDrop);
             addRainDrop.accept(rainDrop, WATER_DROP_LAYER);
@@ -98,7 +99,13 @@ public class Cloud extends GameObject implements AvatarObserver {
         System.out.println("The avatar jumped!");
     }
 
+    @Override
+    public void update(float deltaTime) {
+        super.update(deltaTime);
+        this.cloudPosition = this.getCenter();
+        System.out.println(this.getCenter());
 
+    }
 }
 
 
