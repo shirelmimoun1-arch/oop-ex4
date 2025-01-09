@@ -37,8 +37,8 @@ public class PepseGameManager extends GameManager {
     private Terrain terrain;
     private Flora flora;
     private Vector2 windowDimensions;
-    private int currMinX;
-    private int currMaxX;
+    private float localWorldMin;
+    private float localWorldMax;
 
 
     @Override
@@ -64,9 +64,10 @@ public class PepseGameManager extends GameManager {
         this.terrain = new Terrain(windowController.getWindowDimensions(), globalSeed);
 
         float AvatarXPosition = windowController.getWindowDimensions().x() * FACTOR_OF_HALF;
+        this.avatar = new Avatar(Vector2.ZERO, inputListener, imageReader);
         Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
-                 terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET);
-        this.avatar = new Avatar(initialAvatarLocation, inputListener, imageReader);
+                terrain.groundHeightAt(AvatarXPosition)-AVATAR_Y_POSITION_OFFSET);
+        this.avatar.setCenter(initialAvatarLocation);
         avatar.setTag(AVATAR_NAME);
         gameObjects().addGameObject(avatar, Layer.DEFAULT);
 
@@ -95,9 +96,10 @@ public class PepseGameManager extends GameManager {
         this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
                 gameObjects()::addGameObject, gameObjects()::removeGameObject);
 
-        this.currMinX = (int)(avatar.getCenter().x() - windowDimensions.x() * FACTOR_OF_HALF);
-        this.currMaxX = (int)(avatar.getCenter().x() + windowDimensions.x() * FACTOR_OF_HALF);
-        generateObjectsInRange(currMinX  - BUFFER, currMaxX + BUFFER);
+        float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
+        this.localWorldMin = avatar.getCenter().x() - halfOfWindowWidth - BUFFER;
+        this.localWorldMax= avatar.getCenter().x() + halfOfWindowWidth + BUFFER;
+        generateObjectsInRange((int) localWorldMin, (int) localWorldMax);
     }
 
     private void manageLayerCollision(){
@@ -144,46 +146,57 @@ public class PepseGameManager extends GameManager {
         }
     }
 
-    @Override
-    public void update(float deltaTime) {
-        super.update(deltaTime);
-        avatar.update(deltaTime);
-
-        int newMinX = (int)(avatar.getCenter().x() - (windowDimensions.x() * FACTOR_OF_HALF));
-        int newMaxX = (int)(avatar.getCenter().x() + (windowDimensions.x() * FACTOR_OF_HALF));
-        if (currMaxX + BUFFER < newMaxX){ // move right
-            generateObjectsInRange(newMaxX, newMaxX + BUFFER);
-            removeOutOfRangeObjects(currMinX - BUFFER, currMinX);
-            currMaxX = newMaxX;
-            currMinX = newMinX;
-        } else if (currMinX - BUFFER > newMinX){ // move left
-            generateObjectsInRange(newMinX - BUFFER, newMinX);
-            removeOutOfRangeObjects(currMaxX, currMaxX + BUFFER);
-            currMinX = newMinX;
-            currMaxX = newMaxX;
-        }
-    }
-
 //    @Override
 //    public void update(float deltaTime) {
 //        super.update(deltaTime);
 //        avatar.update(deltaTime);
 //
-//        int newMinX = (int)(avatar.getTopLeftCorner().x() - (windowDimensions.x() * FACTOR_OF_HALF));
-//        int newMaxX = (int)(avatar.getTopLeftCorner().x() + (windowDimensions.x() * FACTOR_OF_HALF));
+//        int newMinX = (int)(avatar.getCenter().x() - (windowDimensions.x() * FACTOR_OF_HALF));
+//        int newMaxX = (int)(avatar.getCenter().x() + (windowDimensions.x() * FACTOR_OF_HALF));
 //        if (currMaxX + BUFFER < newMaxX){ // move right
-//            generateObjectsInRange(newMinX, newMaxX + BUFFER);
-//            removeOutOfRangeObjects(newMinX - BUFFER, newMinX);
+//            generateObjectsInRange(newMaxX, newMaxX + BUFFER);
+//            removeOutOfRangeObjects(currMinX - BUFFER, currMinX);
 //            currMaxX = newMaxX;
 //            currMinX = newMinX;
-//        }
-//        if (currMinX - BUFFER > newMinX){ // move left
+//        } else if (currMinX - BUFFER > newMinX){ // move left
 //            generateObjectsInRange(newMinX - BUFFER, newMinX);
-//            removeOutOfRangeObjects(newMinX, newMaxX + BUFFER);
+//            removeOutOfRangeObjects(currMaxX, currMaxX + BUFFER);
 //            currMinX = newMinX;
 //            currMaxX = newMaxX;
 //        }
 //    }
+
+    @Override
+    public void update(float deltaTime) {
+        super.update(deltaTime);
+        avatar.update(deltaTime);
+
+        float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
+
+        float frameMinX = avatar.getCenter().x() - halfOfWindowWidth;
+        float frameMaxX = avatar.getCenter().x() + halfOfWindowWidth;
+
+        if (localWorldMax < frameMaxX){ // move right
+            System.out.println("halfOfWindowDimensions : " + halfOfWindowWidth);
+            System.out.println("WindowDimensions : " + windowDimensions.x());
+            System.out.println("avatar placement : " + avatar.getCenter().x());
+            System.out.println("frameMinX : "+frameMinX);
+            System.out.println("frameMaxX : "+frameMaxX);
+            System.out.println("localWorldMin : "+ localWorldMin);
+            System.out.println("localWorldMax : "+ localWorldMax);
+            generateObjectsInRange((int)localWorldMax, (int)localWorldMax + BUFFER);
+            localWorldMax += BUFFER;
+            localWorldMin -= BUFFER;
+            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
+
+        }
+        if (frameMinX < localWorldMin){ // move left
+            generateObjectsInRange((int)localWorldMin - BUFFER, (int)localWorldMin);
+            localWorldMin -= BUFFER;
+            localWorldMax += BUFFER;
+            removeOutOfRangeObjects((int)localWorldMin, (int)localWorldMax);
+        }
+    }
 
     public static void main(String[] args) {
         new PepseGameManager().run();

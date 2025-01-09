@@ -25,7 +25,7 @@ public class Tree {
     private static final float INITIAL_LEAF_ANGLE = 0f;
     private static final float FINAL_LEAF_ANGLE = 30f;
     private static final int MIN_TRUNK_HEIGHT = 6;
-    private static final int MAX_TRUNK_HEIGHT = 12;
+    private static final int MAX_TRUNK_HEIGHT = 11;
     private static final int LEAVES_RADIUS = 6;
     private static final int LEAF_SIZE = 15;
     public static final String TRUNK_BLOCK_NAME = "trunk";
