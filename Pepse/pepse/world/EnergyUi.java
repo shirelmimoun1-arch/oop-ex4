@@ -4,7 +4,6 @@ import danogl.GameObject;
 import danogl.gui.rendering.Renderable;
 import danogl.gui.rendering.TextRenderable;
 import danogl.util.Vector2;
-
 import java.awt.*;
 import java.util.function.Supplier;
 
@@ -18,12 +17,13 @@ public class EnergyUi extends GameObject {
         super(topLeftCorner, dimensions, renderable);
         this.renderable = (TextRenderable) renderable;
         this.energySupplier = energySupplier;
+
     }
     public void renderEnergyUi(){
         float energy = energySupplier.get();
         String newName = ENERGY_FORMAT + (int)energy;
         this.renderable.setString(newName);
-        renderable.setColor(Color.red);
+        renderable.setColor(Color.BLACK);
     }
 
     @Override

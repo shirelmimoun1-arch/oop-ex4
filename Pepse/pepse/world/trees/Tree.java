@@ -26,7 +26,7 @@ public class Tree {
     private static final int MIN_TRUNK_HEIGHT = 6;
     private static final int MAX_TRUNK_HEIGHT = 11;
     private static final int LEAVES_RADIUS = 6;
-    private static final int LEAF_SIZE = 15;
+    private static final int LEAF_SIZE = 20;
     public static final String TRUNK_BLOCK_NAME = "trunk";
     private static final String LEAF_BLOCK_NAME = "leaf";
     public static final String FRUIT_NAME = "fruit";

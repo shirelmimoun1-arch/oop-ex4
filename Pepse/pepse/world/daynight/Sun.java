@@ -23,7 +23,8 @@ public class Sun {
                 windowDimensions.y() * Terrain.HORIZONTAL_FACTOR);
         sun.setCenter(initialSunCenter);
         sun.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
-        Vector2 cycleCenter = new Vector2(windowDimensions.y()/2, 0);
+        Vector2 cycleCenter = new Vector2(windowDimensions.x()/2,windowDimensions.y()*2/3 );
+        //Vector2 cycleCenter = new Vector2(windowDimensions.y()/2, 0);
         sun.setTag(SUN_TAG);
         new Transition<>(sun,(Float angle) -> sun.setCenter(initialSunCenter.subtract(cycleCenter)
                 .rotated(angle).add(cycleCenter)), 0f, // initial transition value

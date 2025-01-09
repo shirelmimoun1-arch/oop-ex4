@@ -31,8 +31,8 @@ public class Terrain {
 
     public List<Block> createInRange(int minX, int maxX) {
         List<Block> blocksList = new ArrayList<>();
-        int startX = (int) Math.floor(minX / (double) Block.SIZE) * Block.SIZE; //startX מותאם למינימום הקרוב ביותר שמתחלק ב-Block.SIZE.
-        int endX = (int) Math.ceil(maxX / (double) Block.SIZE) * Block.SIZE; // endX מותאם למקסימום הקרוב ביותר שמתחלק ב-Block.SIZE.
+        int startX = (int) Math.floor(minX / (double) Block.SIZE) * Block.SIZE;
+        int endX = (int) Math.ceil(maxX / (double) Block.SIZE) * Block.SIZE;
         for (int x = startX; x <= endX; x += Block.SIZE) {
             float groundHeight = (float) Math.floor(groundHeightAt(x) / Block.SIZE) * Block.SIZE;
             for (int i = 0; i < TERRAIN_DEPTH; i++) {

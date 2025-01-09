@@ -81,8 +81,21 @@ public class PepseGameManager extends GameManager {
         Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
                 cloudPosition);
         gameObjects().addGameObject(cloud, Layer.BACKGROUND);
-        cloud.moveCloud(cloud, windowController);
+        cloud.moveCloud(windowController,camera());
         avatar.addObserver(cloud);
+
+        //cloud from block:
+
+//        this.cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject);
+//        Vector2 screenDimensions = windowController.getWindowDimensions();
+//        List<Block> cloudBlocks = this.cloud.createCloudOutsideLeft(screenDimensions);
+//        for (Block block : cloudBlocks) {
+//            gameObjects().addGameObject(block, CLOUD_LAYER);
+//        }
+//
+//        this.cloud.moveCloud(cloudBlocks, windowController);
+//        avatar.addObserver(cloud);
+
 
         TextRenderable energyUiText = new TextRenderable("");
         EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
