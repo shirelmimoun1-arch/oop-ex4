@@ -182,16 +182,16 @@ public class Avatar extends GameObject {
 
     }
 
-    @Override
-    public boolean shouldCollideWith(GameObject other) {
-        return other.getTag().startsWith("trunk") || other.getTag().equals(Tree.FRUIT_NAME)
-                || other.getTag().equals(Terrain.BLOCK_TAG);
-    }
+//    @Override
+//    public boolean shouldCollideWith(GameObject other) {
+//        return other.getTag().equals(Terrain.SURFACE_BLOCK_TAG) ||
+//                other.getTag().equals(Tree.FRUIT_NAME) || other.getTag().equals(Tree.TRUNK_BLOCK_NAME);
+//    }
 
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);
-        if (other.getTag().equals(Terrain.BLOCK_TAG)) {
+        if (other.getTag().equals(Terrain.GROUND_TAG)) {
             this.transform().setVelocityY(0);
         }
     }

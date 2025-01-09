@@ -22,11 +22,11 @@ import java.util.List;
 import java.util.Random;
 
 public class PepseGameManager extends GameManager {
-    private static final int BUFFER = 500;
+    private static final int BUFFER = 1000;
     public static final String AVATAR_NAME = "avatar";
     public static  final int DAY_CIRCLE = 30; //ask if its here or in night
-    private static final int AVATAR_Y_POSITION_OFFSET = 120;
-    private static final int SCENERY_LAYER = 10;
+    private static final int AVATAR_Y_POSITION_OFFSET = 300;
+    private static final int SCENERY_LAYER = -10;
     private static final float FACTOR_OF_HALF = 0.5f;
     private static final float CLOUD_POSITION_FACTOR = 0.25f;
     private static final int ENERGY_RENDERER_SIZE = 100;
@@ -46,14 +46,8 @@ public class PepseGameManager extends GameManager {
                                UserInputListener inputListener, WindowController windowController) {
         super.initializeGame(imageReader, soundReader, inputListener, windowController);
         this.windowDimensions = windowController.getWindowDimensions();
-        windowController.setTargetFramerate(60);  // שינוי קצב הפריימים ל־60 פריימים לשנייה
-        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.DEFAULT, false);
-        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.BACKGROUND, false);
-        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.UI, false);
-        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.FOREGROUND, false);
-        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, SCENERY_LAYER, false);
-
-        //windowController.setTargetFramerate(120);
+//        windowController.setTargetFramerate(60);  // שינוי קצב הפריימים ל־60 פריימים לשנייה
+        manageLayerCollision();
 
         GameObject sky = Sky.create(windowController.getWindowDimensions());
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
@@ -87,7 +81,7 @@ public class PepseGameManager extends GameManager {
                 windowController.getWindowDimensions().y() * CLOUD_POSITION_FACTOR);
         Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
                 cloudPosition);
-        gameObjects().addGameObject(cloud, SCENERY_LAYER);
+        gameObjects().addGameObject(cloud, Layer.BACKGROUND);
         cloud.moveCloud(cloud, windowController);
         avatar.addObserver(cloud);
 
@@ -101,9 +95,19 @@ public class PepseGameManager extends GameManager {
         this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
                 gameObjects()::addGameObject, gameObjects()::removeGameObject);
 
-        this.currMinX = (int)(avatar.getTopLeftCorner().x() - windowDimensions.x() * FACTOR_OF_HALF);
-        this.currMaxX = (int)(avatar.getTopLeftCorner().x() + windowDimensions.x() * FACTOR_OF_HALF);
+        this.currMinX = (int)(avatar.getCenter().x() - windowDimensions.x() * FACTOR_OF_HALF);
+        this.currMaxX = (int)(avatar.getCenter().x() + windowDimensions.x() * FACTOR_OF_HALF);
         generateObjectsInRange(currMinX  - BUFFER, currMaxX + BUFFER);
+    }
+
+    private void manageLayerCollision(){
+        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.DEFAULT, false);
+        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.BACKGROUND, false);
+        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.UI, false);
+        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, Layer.FOREGROUND, false);
+        gameObjects().layers().shouldLayersCollide(SCENERY_LAYER, SCENERY_LAYER, false);
+        gameObjects().layers().shouldLayersCollide(Layer.STATIC_OBJECTS, Layer.DEFAULT, true);
+        gameObjects().layers().shouldLayersCollide(Layer.STATIC_OBJECTS, Layer.STATIC_OBJECTS, false);
     }
 
     private void generateObjectsInRange(int newMinX, int newMaxX) {
@@ -113,13 +117,11 @@ public class PepseGameManager extends GameManager {
         }
         List<Tree> trees = flora.createInRange(newMinX, newMaxX);
         for (Tree tree : trees) {
-
             for (Block block : tree.getTrunk()){
                 gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
             }
             for (Block leaf: tree.getLeaves()){
                 gameObjects().addGameObject(leaf, SCENERY_LAYER);
-
             }
             for (GameObject fruit : tree.getFruits()){
                 gameObjects().addGameObject(fruit, Layer.STATIC_OBJECTS);
@@ -147,21 +149,41 @@ public class PepseGameManager extends GameManager {
         super.update(deltaTime);
         avatar.update(deltaTime);
 
-        int newMinX = (int)(avatar.getTopLeftCorner().x() - (windowDimensions.x() * FACTOR_OF_HALF));
-        int newMaxX = (int)(avatar.getTopLeftCorner().x() + (windowDimensions.x() * FACTOR_OF_HALF));
+        int newMinX = (int)(avatar.getCenter().x() - (windowDimensions.x() * FACTOR_OF_HALF));
+        int newMaxX = (int)(avatar.getCenter().x() + (windowDimensions.x() * FACTOR_OF_HALF));
         if (currMaxX + BUFFER < newMaxX){ // move right
-            generateObjectsInRange(newMinX, newMaxX + BUFFER);
-            removeOutOfRangeObjects(newMinX - BUFFER, newMinX);
+            generateObjectsInRange(newMaxX, newMaxX + BUFFER);
+            removeOutOfRangeObjects(currMinX - BUFFER, currMinX);
             currMaxX = newMaxX;
             currMinX = newMinX;
-        }
-        if (currMinX - BUFFER > newMinX){ // move left
+        } else if (currMinX - BUFFER > newMinX){ // move left
             generateObjectsInRange(newMinX - BUFFER, newMinX);
-            removeOutOfRangeObjects(newMinX, newMaxX + BUFFER);
+            removeOutOfRangeObjects(currMaxX, currMaxX + BUFFER);
             currMinX = newMinX;
             currMaxX = newMaxX;
         }
     }
+
+//    @Override
+//    public void update(float deltaTime) {
+//        super.update(deltaTime);
+//        avatar.update(deltaTime);
+//
+//        int newMinX = (int)(avatar.getTopLeftCorner().x() - (windowDimensions.x() * FACTOR_OF_HALF));
+//        int newMaxX = (int)(avatar.getTopLeftCorner().x() + (windowDimensions.x() * FACTOR_OF_HALF));
+//        if (currMaxX + BUFFER < newMaxX){ // move right
+//            generateObjectsInRange(newMinX, newMaxX + BUFFER);
+//            removeOutOfRangeObjects(newMinX - BUFFER, newMinX);
+//            currMaxX = newMaxX;
+//            currMinX = newMinX;
+//        }
+//        if (currMinX - BUFFER > newMinX){ // move left
+//            generateObjectsInRange(newMinX - BUFFER, newMinX);
+//            removeOutOfRangeObjects(newMinX, newMaxX + BUFFER);
+//            currMinX = newMinX;
+//            currMaxX = newMaxX;
+//        }
+//    }
 
     public static void main(String[] args) {
         new PepseGameManager().run();

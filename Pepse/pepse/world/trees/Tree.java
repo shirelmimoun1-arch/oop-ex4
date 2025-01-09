@@ -28,8 +28,8 @@ public class Tree {
     private static final int MAX_TRUNK_HEIGHT = 12;
     private static final int LEAVES_RADIUS = 6;
     private static final int LEAF_SIZE = 15;
-    private static final String TRUNK_BLOCK_NAME = "trunk block";
-    private static final String LEAF_BLOCK_NAME = "leaf block";
+    public static final String TRUNK_BLOCK_NAME = "trunk";
+    private static final String LEAF_BLOCK_NAME = "leaf";
     public static final String FRUIT_NAME = "fruit";
     private final Vector2 topLeftCorner;
     private final Consumer<Float> fruitStrategy;
