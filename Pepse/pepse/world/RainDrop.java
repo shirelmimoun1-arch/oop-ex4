@@ -20,7 +20,6 @@ public class RainDrop extends GameObject {
         setVelocity(new Vector2(randomXVelocity, FALL_VELOCITY));
         transform().setVelocityY(FALL_VELOCITY);
         this.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
-
         //physics().preventIntersectionsFromDirection(Vector2.ZERO);
         physics().setMass(10f);
         this.setTag(DROP_RAIN_TAG);

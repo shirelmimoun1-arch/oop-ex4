@@ -103,7 +103,7 @@ public class Cloud extends GameObject implements AvatarObserver {
     public void update(float deltaTime) {
         super.update(deltaTime);
         this.cloudPosition = this.getCenter();
-        System.out.println(this.getCenter());
+        //System.out.println(this.getCenter());
 
     }
 }
