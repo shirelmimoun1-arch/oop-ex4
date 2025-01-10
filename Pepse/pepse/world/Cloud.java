@@ -1,6 +1,7 @@
 package pepse.world;
 
 import danogl.GameObject;
+import danogl.collisions.Layer;
 import danogl.components.CoordinateSpace;
 import danogl.components.Transition;
 import danogl.gui.ImageReader;
@@ -21,7 +22,7 @@ public class Cloud extends GameObject implements AvatarObserver {
     private final ImageReader imageReader;
     private final BiConsumer<GameObject, Integer> removeRainDrop;
     private final BiConsumer<GameObject, Integer> addRainDrop;
-    private static final int WATER_DROP_LAYER = -10;
+    //private static final int WATER_DROP_LAYER = -10;
     private static final int MIN_NUM_DROPS = 3;
     private static final int MAX_NUM_DROPS = 6;
     private static final Float TIME_OF_RAIN = 2f;
@@ -63,7 +64,7 @@ public class Cloud extends GameObject implements AvatarObserver {
                 endX,
                 Transition.LINEAR_INTERPOLATOR_FLOAT,
                 (endX - startX) / CLOUD_SPEED,
-                Transition.TransitionType.TRANSITION_BACK_AND_FORTH,
+                Transition.TransitionType.TRANSITION_LOOP,
                 null
         );
     }
@@ -79,7 +80,7 @@ public class Cloud extends GameObject implements AvatarObserver {
                     cloudPosition.x() + randomOffset,
                     cloudPosition.y() + randomOffset);
             RainDrop rainDrop = new RainDrop(dropPosition, imageReader,cloudVelocity);
-            addRainDrop.accept(rainDrop, WATER_DROP_LAYER);
+            addRainDrop.accept(rainDrop, Layer.BACKGROUND);
             new Transition<>(
                     rainDrop,
                     rainDrop.renderer()::setOpaqueness,
@@ -88,7 +89,7 @@ public class Cloud extends GameObject implements AvatarObserver {
                     Transition.LINEAR_INTERPOLATOR_FLOAT,
                     TIME_OF_RAIN,
                     Transition.TransitionType.TRANSITION_ONCE,
-                    () -> removeRainDrop.accept(rainDrop, WATER_DROP_LAYER)
+                    () -> removeRainDrop.accept(rainDrop, Layer.BACKGROUND)
             );
         }
     }

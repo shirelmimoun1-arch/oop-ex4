@@ -22,9 +22,10 @@ import java.util.List;
 import java.util.Random;
 
 public class PepseGameManager extends GameManager {
-    private static final int BUFFER = 1000;
     public static final String AVATAR_NAME = "avatar";
     public static  final int DAY_CIRCLE = 30; //ask if its here or in night
+
+    private static final int BUFFER = 1000;
     private static final int AVATAR_Y_POSITION_OFFSET = 200;
     private static final int SCENERY_LAYER = -10;
     private static final float FACTOR_OF_HALF = 0.5f;
