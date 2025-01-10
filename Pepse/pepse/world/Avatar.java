@@ -13,6 +13,8 @@ import java.util.ArrayList;
 
 
 public class Avatar extends GameObject {
+    public static final String AVATAR_NAME = "avatar";
+
     private static final String IDLE_IMAGE_0_PATH = "assets/idle_0.png";
     private static final String IDLE_IMAGE_1_PATH = "assets/idle_1.png";
     private static final String IDLE_IMAGE_2_PATH = "assets/idle_2.png";
@@ -80,6 +82,7 @@ public class Avatar extends GameObject {
                 imageReader.readImage(JUMP_IMAGE_2_PATH, true),
                 imageReader.readImage(JUMP_IMAGE_3_PATH, true)
         }, TIME_BETWEEN_CLIPS);
+        this.setTag(AVATAR_NAME);
     }
 
     /**

@@ -1,4 +1,4 @@
-package pepse.world;
+package pepse.world.weather;
 
 import danogl.GameObject;
 import danogl.components.CoordinateSpace;

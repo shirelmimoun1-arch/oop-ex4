@@ -17,6 +17,9 @@ import java.util.Random;
 import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
+/**
+ * Represents a tree in the game.
+ */
 public class Tree {
     private static final Color LEAF_COLOR = new Color(50, 200, 30);
     private static final Color TRUNK_COLOR = new Color(100, 50, 20);
@@ -41,6 +44,14 @@ public class Tree {
 //    private final BiConsumer<GameObject, Integer> addObject;
 //    private final BiConsumer<GameObject, Integer> removeObject;
 
+    /**
+     * Create a tree object.
+     * @param treePosition - position of the tree.
+     * @param fruitStrategy - strategy for the fruit.
+     * @param rand - random object.
+     * @param addObject - function to add object to the game.
+     * @param removeObject - function to remove object from the game.
+     */
     public Tree(Vector2 treePosition, Consumer<Float> fruitStrategy,
                 Random rand, BiConsumer<GameObject, Integer> addObject,
                 BiConsumer<GameObject, Integer> removeObject) {
@@ -135,14 +146,26 @@ public class Tree {
         );
     }
 
+    /**
+     * Getter to the leaves list.
+     * @return List of the leaves blocks.
+     */
     public List<Block> getLeaves() {
         return leaves;
     }
 
+    /**
+     * Getter to the trunk list
+     * @return List of the trunk blocks.
+     */
     public List<Block> getTrunk() {
         return trunk;
     }
 
+    /**
+     * Getter to the fruits list
+     * @return List of the fruits game objects.
+     */
     public List<GameObject> getFruits() {
         return fruits;
     }

@@ -1,4 +1,4 @@
-package pepse.world;
+package pepse.world.weather;
 
 import danogl.GameObject;
 import danogl.collisions.Layer;
@@ -8,6 +8,9 @@ import danogl.gui.ImageReader;
 import danogl.gui.WindowController;
 import danogl.gui.rendering.Camera;
 import danogl.util.Vector2;
+import pepse.world.AvatarObserver;
+import pepse.world.Block;
+
 import java.util.Random;
 import java.util.function.BiConsumer;
 

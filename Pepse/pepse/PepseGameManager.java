@@ -17,14 +17,16 @@ import pepse.world.daynight.Sun;
 import pepse.world.daynight.SunHalo;
 import pepse.world.trees.Flora;
 import pepse.world.trees.Tree;
+import pepse.world.weather.Cloud;
 
 import java.util.List;
 import java.util.Random;
 
+/**
+ * The PepseGameManager class for the simulation the game.
+ */
 public class PepseGameManager extends GameManager {
-    public static final String AVATAR_NAME = "avatar";
-    public static  final int DAY_CIRCLE = 30; //ask if its here or in night
-
+    public static  final int DAY_CYCLE = 30;
     private static final int BUFFER = 1000;
     private static final int AVATAR_Y_POSITION_OFFSET = 200;
     private static final int SCENERY_LAYER = -10;
@@ -41,7 +43,18 @@ public class PepseGameManager extends GameManager {
     private float localWorldMin;
     private float localWorldMax;
 
-
+    /**
+     * This function creates the game's objects.
+     * @param imageReader Contains a single method: readImage, which reads an image from disk.
+     *                 See its documentation for help.
+     * @param soundReader Contains a single method: readSound, which reads a wav file from
+     *                    disk. See its documentation for help.
+     * @param inputListener Contains a single method: isKeyPressed, which returns whether
+     *                      a given key is currently pressed by the user or not. See its
+     *                      documentation.
+     * @param windowController Contains an array of helpful, self explanatory methods
+     *                         concerning the window.
+     */
     @Override
     public void initializeGame(ImageReader imageReader, SoundReader soundReader,
                                UserInputListener inputListener, WindowController windowController) {
@@ -53,10 +66,10 @@ public class PepseGameManager extends GameManager {
         GameObject sky = Sky.create(windowDimensions);
         gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
 
-        GameObject night = Night.create(windowDimensions,DAY_CIRCLE);
+        GameObject night = Night.create(windowDimensions, DAY_CYCLE);
         gameObjects().addGameObject(night, Layer.FOREGROUND);
 
-        GameObject sun = Sun.create(windowDimensions, DAY_CIRCLE);
+        GameObject sun = Sun.create(windowDimensions, DAY_CYCLE);
         gameObjects().addGameObject(sun, Layer.BACKGROUND);
 
         GameObject sunHalo = SunHalo.create(sun);
@@ -66,49 +79,9 @@ public class PepseGameManager extends GameManager {
 
         createAvatar(inputListener, imageReader);
 
-//        float AvatarXPosition = windowDimensions.x() * FACTOR_OF_HALF;
-//        this.avatar = new Avatar(Vector2.ZERO, inputListener, imageReader);
-//        Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
-//                terrain.groundHeightAt(AvatarXPosition) - AVATAR_Y_POSITION_OFFSET);
-//        this.avatar.setCenter(initialAvatarLocation);
-//        avatar.setTag(AVATAR_NAME);
-//        gameObjects().addGameObject(avatar, Layer.DEFAULT);
-
-//        Vector2 deltaRelativeToObject = new Vector2(windowDimensions.x() *
-//                FACTOR_OF_HALF - initialAvatarLocation.x(),
-//                windowDimensions.y() * FACTOR_OF_HALF - initialAvatarLocation.y());
-//        setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
-
         createCloud(imageReader,windowController);
 
         createUiText();
-
-//        Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
-//                windowDimensions.y() * CLOUD_POSITION_FACTOR);
-//        Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
-//                cloudPosition);
-//        gameObjects().addGameObject(cloud, Layer.BACKGROUND);
-//        cloud.moveCloud(windowController,camera());
-//        avatar.addObserver(cloud);
-
-        //cloud from block:
-//        this.cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject);
-//        Vector2 screenDimensions = windowController.getWindowDimensions();
-//        List<Block> cloudBlocks = this.cloud.createCloudOutsideLeft(screenDimensions);
-//        for (Block block : cloudBlocks) {
-//            gameObjects().addGameObject(block, CLOUD_LAYER);
-//        }
-//
-//        this.cloud.moveCloud(cloudBlocks, windowController);
-//        avatar.addObserver(cloud);
-
-
-//        TextRenderable energyUiText = new TextRenderable("");
-//        EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
-//                new Vector2(ENERGY_RENDERER_SIZE, ENERGY_RENDERER_SIZE), energyUiText,
-//                avatar::getEnergy); // make it at the top left of the camera
-//        energyUi.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
-//        gameObjects().addGameObject(energyUi, Layer.UI);
 
         this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
                 gameObjects()::addGameObject, gameObjects()::removeGameObject);
@@ -125,16 +98,14 @@ public class PepseGameManager extends GameManager {
         Vector2 initialAvatarLocation = new Vector2(AvatarXPosition,
                 terrain.groundHeightAt(AvatarXPosition) - AVATAR_Y_POSITION_OFFSET);
         this.avatar.setCenter(initialAvatarLocation);
-        avatar.setTag(AVATAR_NAME);
         gameObjects().addGameObject(avatar, Layer.DEFAULT);
 
         Vector2 deltaRelativeToObject = new Vector2(windowDimensions.x() *
                 FACTOR_OF_HALF - initialAvatarLocation.x(),
                 windowDimensions.y() * FACTOR_OF_HALF - initialAvatarLocation.y());
         setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
-
-
     }
+
     private void createCloud(ImageReader imageReader,WindowController windowController){
         Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
                 windowDimensions.y() * CLOUD_POSITION_FACTOR);
@@ -204,6 +175,10 @@ public class PepseGameManager extends GameManager {
         }
     }
 
+    /**
+     * This function is called after every time the game is updated.
+     * @param deltaTime The time, in seconds, that passed since the last invocation.
+     */
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
@@ -236,6 +211,10 @@ public class PepseGameManager extends GameManager {
         }
     }
 
+    /**
+     * Main function, runs the entire program.
+     * @param args Command line arguments
+     */
     public static void main(String[] args) {
         new PepseGameManager().run();
     }
