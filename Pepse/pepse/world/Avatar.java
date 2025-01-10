@@ -7,10 +7,8 @@ import danogl.gui.UserInputListener;
 import danogl.gui.rendering.AnimationRenderable;
 import danogl.gui.rendering.ImageRenderable;
 import danogl.util.Vector2;
-
 import java.awt.event.KeyEvent;
 import java.util.List;
-
 import java.util.ArrayList;
 
 
@@ -31,6 +29,7 @@ public class Avatar extends GameObject {
     private static final String JUMP_IMAGE_3_PATH = "assets/jump_3.png";
     private static final float VELOCITY_X = 400;
     private static final float VELOCITY_Y = -650;
+    private static final float ZERO_VELOCITY = 0;
     private static final float GRAVITY = 600;
     private final UserInputListener inputListener;
     private float energy;
@@ -39,6 +38,7 @@ public class Avatar extends GameObject {
     private static final float ENERGY_INCREMENT = 1;
     private static final float ENERGY_DECREMENT_LEFT_RIGHT = 0.5f;
     private static final float ENERGY_DECREMENT_JUMP = 10;
+    private static final double TIME_BETWEEN_CLIPS = 0.1;
     private final AnimationRenderable idleAnimation;
     private final AnimationRenderable runAnimation;
     private final AnimationRenderable jumpAnimation;
@@ -64,7 +64,7 @@ public class Avatar extends GameObject {
                 imageReader.readImage(IDLE_IMAGE_1_PATH, true),
                 imageReader.readImage(IDLE_IMAGE_2_PATH, true),
                 imageReader.readImage(IDLE_IMAGE_3_PATH, true),
-        }, 0.1);
+        }, TIME_BETWEEN_CLIPS);
         this.runAnimation = new AnimationRenderable(new ImageRenderable[]{
                 imageReader.readImage(RUN_IMAGE_0_PATH, true),
                 imageReader.readImage(RUN_IMAGE_1_PATH, true),
@@ -72,14 +72,14 @@ public class Avatar extends GameObject {
                 imageReader.readImage(RUN_IMAGE_3_PATH, true),
                 imageReader.readImage(RUN_IMAGE_4_PATH, true),
                 imageReader.readImage(RUN_IMAGE_5_PATH, true)
-        }, 0.1);
+        }, TIME_BETWEEN_CLIPS);
 
         this.jumpAnimation = new AnimationRenderable(new ImageRenderable[]{
                 imageReader.readImage(JUMP_IMAGE_0_PATH, true),
                 imageReader.readImage(JUMP_IMAGE_1_PATH, true),
                 imageReader.readImage(JUMP_IMAGE_2_PATH, true),
                 imageReader.readImage(JUMP_IMAGE_3_PATH, true)
-        }, 0.1);
+        }, TIME_BETWEEN_CLIPS);
     }
 
     /**
@@ -128,7 +128,6 @@ public class Avatar extends GameObject {
                     getVelocity().y() == 0) {
                 increaseEnergy(ENERGY_INCREMENT);
                 renderer().setRenderable(idleAnimation);
-                System.out.println("energy: " + this.energy);
             }
             if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) && this.energy >=
                     MIN_ENERGY + ENERGY_DECREMENT_LEFT_RIGHT) {
@@ -145,7 +144,6 @@ public class Avatar extends GameObject {
         if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
             increaseEnergy(ENERGY_INCREMENT);
             renderer().setRenderable(idleAnimation);
-            //System.out.println("energy: " + this.energy);
         }
     }
 
@@ -181,7 +179,6 @@ public class Avatar extends GameObject {
         if (this.energy > MAX_ENERGY) {
             this.energy = MAX_ENERGY;
         }
-        //System.out.println("energy: " + this.energy);
     }
 
     private void decreaseEnergy(float decrement) {
@@ -189,14 +186,7 @@ public class Avatar extends GameObject {
         if (this.energy < MIN_ENERGY) {
             this.energy = MIN_ENERGY;
         }
-        //System.out.println("energy: " + this.energy);
     }
-
-//    @Override
-//    public boolean shouldCollideWith(GameObject other) {
-//        return other.getTag().equals(Terrain.SURFACE_BLOCK_TAG) ||
-//                other.getTag().equals(Tree.FRUIT_NAME) || other.getTag().equals(Tree.TRUNK_BLOCK_NAME);
-//    }
 
     /**
      * Override to handle collision with other game objects.
@@ -209,8 +199,8 @@ public class Avatar extends GameObject {
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);
-        if (other.getTag().equals(Terrain.GROUND_TAG)) {
-            this.transform().setVelocityY(0);
+        if (other.getTag().equals(Terrain.SURFACE_TAG)) {
+            this.transform().setVelocityY(ZERO_VELOCITY);
         }
     }
 

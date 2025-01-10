@@ -23,13 +23,15 @@ public class Tree {
     private static final Color FRUIT_COLOR = new Color(255, 50, 30);
     private static final float INITIAL_LEAF_ANGLE = 0f;
     private static final float FINAL_LEAF_ANGLE = 30f;
+    private static final float LEAF_DIMENSION_CHANGE_FACTOR = (float) 2/3;
     private static final int MIN_TRUNK_HEIGHT = 6;
     private static final int MAX_TRUNK_HEIGHT = 11;
     private static final int LEAVES_RADIUS = 6;
-    private static final int LEAF_SIZE = 20;
+    private static final int LEAF_SIZE = 15;
     public static final String TRUNK_BLOCK_NAME = "trunk";
     private static final String LEAF_BLOCK_NAME = "leaf";
     public static final String FRUIT_NAME = "fruit";
+    public static final float TRANSITION_TIME = 0.5f;
     private final Vector2 treePosition;
     private final Consumer<Float> fruitStrategy;
     private final List<Block> trunk;
@@ -58,7 +60,6 @@ public class Tree {
     private void createFruit() {
         for (Block leaf : leaves) {
             if(rand.nextFloat() < 0.3) {
-                //System.out.println(LEAVES_RADIUS*0.5);
                 if (leaf.getCenter().x() < treePosition.x() - Block.SIZE ||
                         leaf.getCenter().x() > treePosition.x() + Block.SIZE) {
                     Renderable fruitRenderable = new OvalRenderable
@@ -113,24 +114,23 @@ public class Tree {
     }
 
     private void leafTransitions(Block leafBlock) {
-        float transitionTime = 1f;
         new Transition<>(
                 leafBlock,
                 leafBlock.renderer()::setRenderableAngle,
-                INITIAL_LEAF_ANGLE, // initial transition value
-                FINAL_LEAF_ANGLE, // final transition value
-                Transition.LINEAR_INTERPOLATOR_FLOAT,// use a cubic interpolator
-                transitionTime, // transition fully over half a day
-                Transition.TransitionType.TRANSITION_BACK_AND_FORTH, // Choose appropriate ENUM value
-                null);// nothing further to execute upon reaching final value
+                INITIAL_LEAF_ANGLE,
+                FINAL_LEAF_ANGLE,
+                Transition.LINEAR_INTERPOLATOR_FLOAT,
+                TRANSITION_TIME,
+                Transition.TransitionType.TRANSITION_BACK_AND_FORTH,
+                null);
         new Transition<>(
                 leafBlock,
                 size -> leafBlock.setDimensions(new Vector2(size, LEAF_SIZE)),
-                (float)((2*LEAF_SIZE)/3),
                 (float)LEAF_SIZE,
+                (float)LEAF_SIZE * LEAF_DIMENSION_CHANGE_FACTOR,
                 Transition.CUBIC_INTERPOLATOR_FLOAT,
-                transitionTime,
-                Transition.TransitionType.TRANSITION_BACK_AND_FORTH, // Choose appropriate ENUM value
+                TRANSITION_TIME,
+                Transition.TransitionType.TRANSITION_BACK_AND_FORTH,
                 null
         );
     }

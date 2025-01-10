@@ -7,8 +7,6 @@ import danogl.gui.ImageReader;
 import danogl.gui.WindowController;
 import danogl.gui.rendering.Camera;
 import danogl.util.Vector2;
-
-import java.awt.*;
 import java.util.Random;
 import java.util.function.BiConsumer;
 
@@ -16,7 +14,6 @@ import java.util.function.BiConsumer;
  * Represents a cloud in the game.
  */
 public class Cloud extends GameObject implements AvatarObserver {
-    private static final Color BASE_CLOUD_COLOR = new Color(255, 255, 255);
     private static final float CLOUD_SPEED = 100f;
     private static final int SIZE_CLOUD_IN_BLOCK = 6;
     private static final String CLOUD_TAG = "cloud";
@@ -104,7 +101,6 @@ public class Cloud extends GameObject implements AvatarObserver {
         Random random = new Random();
         int randomNumberForRain = random.nextInt(MIN_NUM_DROPS, MAX_NUM_DROPS);
         createRain(this.imageReader, randomNumberForRain, this.removeRainDrop);
-        //System.out.println("The avatar jumped!");
     }
 
 

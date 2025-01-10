@@ -167,6 +167,12 @@ public class PepseGameManager extends GameManager {
         List<Block> blockList = terrain.createInRange(newMinX, newMaxX);
         for (Block block : blockList) {
             gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
+            if(block.getTag().equals(Terrain.GROUND_TAG)){
+                gameObjects().addGameObject(block, SCENERY_LAYER);
+            }
+            else {
+                gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
+            }
         }
         List<Tree> trees = flora.createInRange(newMinX, newMaxX);
         for (Tree tree : trees) {
@@ -196,26 +202,6 @@ public class PepseGameManager extends GameManager {
             }
         }
     }
-
-//    @Override
-//    public void update(float deltaTime) {
-//        super.update(deltaTime);
-//        avatar.update(deltaTime);
-//
-//        int newMinX = (int)(avatar.getCenter().x() - (windowDimensions.x() * FACTOR_OF_HALF));
-//        int newMaxX = (int)(avatar.getCenter().x() + (windowDimensions.x() * FACTOR_OF_HALF));
-//        if (currMaxX + BUFFER < newMaxX){ // move right
-//            generateObjectsInRange(newMaxX, newMaxX + BUFFER);
-//            removeOutOfRangeObjects(currMinX - BUFFER, currMinX);
-//            currMaxX = newMaxX;
-//            currMinX = newMinX;
-//        } else if (currMinX - BUFFER > newMinX){ // move left
-//            generateObjectsInRange(newMinX - BUFFER, newMinX);
-//            removeOutOfRangeObjects(currMaxX, currMaxX + BUFFER);
-//            currMinX = newMinX;
-//            currMaxX = newMaxX;
-//        }
-//    }
 
     @Override
     public void update(float deltaTime) {
@@ -255,14 +241,16 @@ public class PepseGameManager extends GameManager {
 }
 
 //TODO:
+// 6. check if static classes are needed
+// 10. check the responsibiluty to add the tree lists
+
 // 1. check if press at the same time on left and right is working V
 // 2. sun layer- add new layer? or add new layer to the ground? V
 // 3. is it right to add the energy of the fruit in the avatar? or send a callback to the fruit? V
-// 4. center cycle of the sun - factor from terrain
-// 5. infinite world - is it a problem that after the fruit is eaten and out of frame - it comes back
-// 6. static classes when needed
-// 7. the responsability of the game manager to add the trees fruits leaves and trunk?
-// 8. Is it okay that the fruit renderable is changing to null instead of being removed ?
-// 9. read the forum on the layers and imply. שימוש בתגים באדמה
-// 10. check if the
+// 4. center cycle of the sun - factor from terrain V
+// 5. infinite world - is it a problem that after the fruit is eaten and out of frame - it comes back V
+// 8. Is it okay that the fruit renderable is changing to null instead of being removed ? V
+// 9. read the forum on the layers and imply. שימוש בתגים באדמה V
+
+
 
