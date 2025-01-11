@@ -233,7 +233,8 @@ public class PepseGameManager extends GameManager {
 //TODO:
 // 10. check the responsability to add the tree lists -and change the flora and tree constructor accordingly
 // 11. הגדרת התנגשות בין שכבות קיימות - אין צורך נכון?
-// 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט?
+// 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר
+// שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט?
 // או שחייב להוסיף את האדמה התת קרקעית בשכבה אחרת
 // 14. check if its a problem that the leaf isn't removed, but rendered null.
 

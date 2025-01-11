@@ -11,7 +11,9 @@ import java.awt.event.KeyEvent;
 import java.util.List;
 import java.util.ArrayList;
 
-
+/**
+ * The Avatar class represents the player's character in the game.
+ */
 public class Avatar extends GameObject {
     /**
      * The tag name for the avatar.
