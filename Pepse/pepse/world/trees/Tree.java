@@ -64,22 +64,24 @@ public class Tree {
     }
 
     private void createFruit() {
+        ArrayList<GameObject> leavesToRemove = new ArrayList<>();
         for (GameObject leaf : leaves) {
             if(rand.nextFloat() < FRUIT_RANDOMNESS_BOUND) {
                 if (leaf.getCenter().x() < treePosition.x() - Block.SIZE ||
                         leaf.getCenter().x() > treePosition.x() + Block.SIZE) {
+                    leavesToRemove.add(leaf);
                     Renderable fruitRenderable = new OvalRenderable
                             (ColorSupplier.approximateColor(FRUIT_COLOR));
                     Vector2 fruitPosition = leaf.getTopLeftCorner();
                     GameObject fruit = new Fruit(fruitPosition, new Vector2(Leaf.LEAF_SIZE, Leaf.LEAF_SIZE),
                             fruitRenderable, fruitStrategy);
-                    leaf.renderer().setRenderable(null);
-//                    removeObject.accept(leaf, PepseGameManager.SCENERY_LAYER);
                     fruits.add(fruit);
+//                    removeObject.accept(leaf, PepseGameManager.SCENERY_LAYER);
 //                addObject.accept(fruit, Layer.STATIC_OBJECTS);
                 }
             }
         }
+        leaves.removeAll(leavesToRemove);
     }
 
     private void createTrunk() {
