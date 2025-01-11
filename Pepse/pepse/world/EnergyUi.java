@@ -11,9 +11,9 @@ import java.util.function.Supplier;
  * Represents the energy UI in the game.
  */
 public class EnergyUi extends GameObject {
+    public static final String ENERGY_FORMAT = "Energy: ";
     private final TextRenderable renderable;
     private final Supplier<Float> energySupplier;
-    private static final String ENERGY_FORMAT = "Energy: ";
 
     /**
      * Constructor for EnergyUi object.

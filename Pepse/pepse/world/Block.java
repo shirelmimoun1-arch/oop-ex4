@@ -7,7 +7,7 @@ import danogl.util.Vector2;
 
 /***
  * Represents a block.
- * Use for the terrain,sky,tree and more.
+ * Use for the terrain, and tree.
  */
 public class Block extends GameObject {
     public static final int SIZE = 30;

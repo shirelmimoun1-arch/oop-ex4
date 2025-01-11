@@ -14,10 +14,10 @@ import java.awt.*;
  * Represents the night - changes its opacity.
  */
 public class Night {
-    private static final Float MIDNIGHT_OPACITY = 0.5f;
-    private static final Float DAYLIGHT_OPACITY = 0f;
-    private static final Float FACTOR_OF_HALF = 0.5f;
-    private static final String NIGHT_TAG = "night";
+    public static final Float MIDNIGHT_OPACITY = 0.5f;
+    public static final Float DAYLIGHT_OPACITY = 0f;
+    public static final Float FACTOR_OF_HALF = 0.5f;
+    public static final String NIGHT_TAG = "night";
 
     /**
      * Creates the night game object.

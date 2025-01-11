@@ -18,18 +18,17 @@ import java.util.function.BiConsumer;
  * Represents a cloud in the game.
  */
 public class Cloud extends GameObject implements AvatarObserver {
-    private static final float CLOUD_SPEED = 100f;
-    private static final int SIZE_CLOUD_IN_BLOCK = 6;
-    private static final String CLOUD_TAG = "cloud";
-    private static final String CLOUD_PATH = "assets/cloud.png";
+    public static final float CLOUD_SPEED = 100f;
+    public static final int SIZE_CLOUD_IN_BLOCK = 6;
+    public static final String CLOUD_TAG = "cloud";
+    public static final String CLOUD_PATH = "assets/cloud.png";
+    public static final int MIN_NUM_DROPS = 3;
+    public static final int MAX_NUM_DROPS = 6;
+    public static final Float TIME_OF_RAIN = 2f;
+
     private final ImageReader imageReader;
     private final BiConsumer<GameObject, Integer> removeRainDrop;
     private final BiConsumer<GameObject, Integer> addRainDrop;
-    //private static final int WATER_DROP_LAYER = -10;
-    private static final int MIN_NUM_DROPS = 3;
-    private static final int MAX_NUM_DROPS = 6;
-    private static final Float TIME_OF_RAIN = 2f;
-
 
     /**
      * Constructor for Cloud object.
@@ -40,8 +39,8 @@ public class Cloud extends GameObject implements AvatarObserver {
      */
     public Cloud(ImageReader imageReader, BiConsumer<GameObject, Integer> removeRainDrop,
                  BiConsumer<GameObject, Integer> addRainDrop,Vector2 position) {
-        super(position, new Vector2(Block.SIZE * SIZE_CLOUD_IN_BLOCK, Block.SIZE * SIZE_CLOUD_IN_BLOCK),
-                imageReader.readImage(CLOUD_PATH, true));
+        super(position, new Vector2(Block.SIZE * SIZE_CLOUD_IN_BLOCK,
+                        Block.SIZE * SIZE_CLOUD_IN_BLOCK), imageReader.readImage(CLOUD_PATH, true));
         this.imageReader = imageReader;
         this.removeRainDrop = removeRainDrop;
         this.addRainDrop = addRainDrop;
@@ -53,11 +52,11 @@ public class Cloud extends GameObject implements AvatarObserver {
 
     /**
      * Move the cloud in the game.
-     * @param windowController - window controller for the game.
+     * @param windowDimensions - window dimensions.
      * @param camera -The camera of the game.
      */
-    public void moveCloud(WindowController windowController, Camera camera) {
-        float screenWidth = windowController.getWindowDimensions().x();
+    public void moveCloud(Vector2 windowDimensions, Camera camera) {
+        float screenWidth = windowDimensions.x();
         float startX = camera.getTopLeftCorner().x();
         float endX = screenWidth + camera.getTopLeftCorner().x();
         new Transition<>(

@@ -18,7 +18,6 @@ import pepse.world.daynight.SunHalo;
 import pepse.world.trees.Flora;
 import pepse.world.trees.Tree;
 import pepse.world.weather.Cloud;
-
 import java.util.List;
 import java.util.Random;
 
@@ -27,15 +26,16 @@ import java.util.Random;
  */
 public class PepseGameManager extends GameManager {
     public static  final int DAY_CYCLE = 30;
-    private static final int BUFFER = 1000;
-    private static final int AVATAR_Y_POSITION_OFFSET = 200;
-    private static final int SCENERY_LAYER = -10;
-    private static final float FACTOR_OF_HALF = 0.5f;
-    private static final float CLOUD_POSITION_FACTOR = 0.25f;
-    private static final int ENERGY_RENDERER_SIZE = 100;
-    private static final int ZERO_FACTOR = 0;
-    private final int globalSeed = new Random().nextInt();
+    public static final int BUFFER = 1000;
+    public static final String EMPTY_STRING = "";
+    public static final int AVATAR_Y_POSITION_OFFSET = 100;
+    public static final int SCENERY_LAYER = -10;
+    public static final float FACTOR_OF_HALF = 0.5f;
+    public static final float CLOUD_POSITION_FACTOR = 0.25f;
+    public static final int ENERGY_RENDERER_SIZE = 100;
+    public static final int ZERO_FACTOR = 0;
 
+    private final int globalSeed = new Random().nextInt();
     private Avatar avatar;
     private Terrain terrain;
     private Flora flora;
@@ -60,32 +60,21 @@ public class PepseGameManager extends GameManager {
                                UserInputListener inputListener, WindowController windowController) {
         super.initializeGame(imageReader, soundReader, inputListener, windowController);
         this.windowDimensions = windowController.getWindowDimensions();
-
         manageLayerCollision();
-
         GameObject sky = Sky.create(windowDimensions);
-        gameObjects().addGameObject(sky, Layer.BACKGROUND); //TODO: check if its good
-
+        gameObjects().addGameObject(sky, Layer.BACKGROUND);
         GameObject night = Night.create(windowDimensions, DAY_CYCLE);
         gameObjects().addGameObject(night, Layer.FOREGROUND);
-
         GameObject sun = Sun.create(windowDimensions, DAY_CYCLE);
         gameObjects().addGameObject(sun, Layer.BACKGROUND);
-
         GameObject sunHalo = SunHalo.create(sun);
         gameObjects().addGameObject(sunHalo, Layer.BACKGROUND);
-
         this.terrain = new Terrain(windowDimensions, globalSeed);
-
         createAvatar(inputListener, imageReader);
-
-        createCloud(imageReader,windowController);
-
+        createCloud(imageReader);
         createUiText();
-
         this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
                 gameObjects()::addGameObject, gameObjects()::removeGameObject);
-
         float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
         this.localWorldMin = avatar.getCenter().x() - halfOfWindowWidth - BUFFER;
         this.localWorldMax= avatar.getCenter().x() + halfOfWindowWidth + BUFFER;
@@ -106,18 +95,18 @@ public class PepseGameManager extends GameManager {
         setCamera(new Camera(avatar, deltaRelativeToObject, windowDimensions, windowDimensions));
     }
 
-    private void createCloud(ImageReader imageReader,WindowController windowController){
+    private void createCloud(ImageReader imageReader){
         Vector2 cloudPosition = new Vector2(ZERO_FACTOR,
                 windowDimensions.y() * CLOUD_POSITION_FACTOR);
         Cloud cloud = new Cloud(imageReader, gameObjects()::removeGameObject, gameObjects()::addGameObject,
                 cloudPosition);
         gameObjects().addGameObject(cloud, Layer.BACKGROUND);
-        cloud.moveCloud(windowController,camera());
+        cloud.moveCloud(windowDimensions, camera());
         avatar.addObserver(cloud);
     }
 
     private void createUiText(){
-        TextRenderable energyUiText = new TextRenderable("");
+        TextRenderable energyUiText = new TextRenderable(EMPTY_STRING);
         EnergyUi energyUi = new EnergyUi(Vector2.ZERO,
                 new Vector2(ENERGY_RENDERER_SIZE, ENERGY_RENDERER_SIZE), energyUiText,
                 avatar::getEnergy); // make it at the top left of the camera
@@ -136,22 +125,23 @@ public class PepseGameManager extends GameManager {
     }
 
     private void generateObjectsInRange(int newMinX, int newMaxX) {
+//        System.out.println("Generating objects in range: [" + newMinX + ", " + newMaxX + "]");
         List<Block> blockList = terrain.createInRange(newMinX, newMaxX);
         for (Block block : blockList) {
             gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
-            if(block.getTag().equals(Terrain.GROUND_TAG)){
-                gameObjects().addGameObject(block, SCENERY_LAYER);
-            }
-            else {
-                gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
-            }
+//            if(block.getTag().equals(Terrain.GROUND_TAG)){
+//                gameObjects().addGameObject(block, Layer.BACKGROUND);
+//            }
+//            else {
+//                gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
+//            }
         }
         List<Tree> trees = flora.createInRange(newMinX, newMaxX);
         for (Tree tree : trees) {
             for (Block block : tree.getTrunk()){
                 gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
             }
-            for (Block leaf: tree.getLeaves()){
+            for (GameObject leaf: tree.getLeaves()){
                 gameObjects().addGameObject(leaf, SCENERY_LAYER);
             }
             for (GameObject fruit : tree.getFruits()){
@@ -161,6 +151,7 @@ public class PepseGameManager extends GameManager {
     }
 
     private void removeOutOfRangeObjects() {
+//        System.out.println("Removing objects out of range: [" + localWorldMin + ", " + localWorldMax + "]");
         for(GameObject gameObject : gameObjects().objectsInLayer(Layer.STATIC_OBJECTS)) {
             if (gameObject.getTopLeftCorner().x() < localWorldMin ||
                     gameObject.getTopLeftCorner().x() > localWorldMax){
@@ -197,13 +188,6 @@ public class PepseGameManager extends GameManager {
 
         }
         if (frameMinX < localWorldMin){ // move left
-//            System.out.println("halfOfWindowDimensions : " + halfOfWindowWidth);
-//            System.out.println("WindowDimensions : " + windowDimensions.x());
-//            System.out.println("avatar placement : " + avatar.getCenter().x());
-//            System.out.println("frameMinX : "+frameMinX);
-//            System.out.println("frameMaxX : "+frameMaxX);
-//            System.out.println("localWorldMin : "+ localWorldMin);
-//            System.out.println("localWorldMax : "+ localWorldMax);
             generateObjectsInRange((int)localWorldMin - BUFFER, (int)localWorldMin);
             localWorldMin -= BUFFER;
             localWorldMax -= BUFFER;
@@ -222,7 +206,11 @@ public class PepseGameManager extends GameManager {
 
 //TODO:
 // 6. check if static classes are needed
-// 10. check the responsibiluty to add the tree lists
+// 10. check the responsability to add the tree lists - and change the flora and tree constructor accordingly
+// 11. הגדרת התנגשות בין שכבות קיימות - אין צורך נכון?
+// 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט? או שחייב להוסיף את האדמה התת קרקעית בשכבה אחרת
+// 13. manage thee fruit to be on the trunk and to hidden under.
+// 14. check if its a problem that the leaf isn't removed, but rendered null.
 
 // 1. check if press at the same time on left and right is working V
 // 2. sun layer- add new layer? or add new layer to the ground? V

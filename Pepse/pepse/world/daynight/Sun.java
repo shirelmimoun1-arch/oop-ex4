@@ -15,10 +15,10 @@ import java.awt.*;
  * Represents the sun - moves across the sky and changes its position.
  */
 public class Sun {
-    private static final Float MIDNIGHT_OPACITY = 360f;
-    private static final String SUN_TAG = "sun";
-    private static final Float RADIUS_FACTOR = 0.1f;
-    private static final Float SUN_CENTER_FACTOR = 1/3f;
+    public static final Float MIDNIGHT_OPACITY = 360f;
+    public static final String SUN_TAG = "sun";
+    public static final Float RADIUS_FACTOR = 0.1f;
+    public static final Float SUN_CENTER_FACTOR = 1/3f;
 
     /**
      * Creates the sun game object.

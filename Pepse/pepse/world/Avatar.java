@@ -14,33 +14,33 @@ import java.util.ArrayList;
 
 public class Avatar extends GameObject {
     public static final String AVATAR_NAME = "avatar";
+    public static final String IDLE_IMAGE_0_PATH = "assets/idle_0.png";
+    public static final String IDLE_IMAGE_1_PATH = "assets/idle_1.png";
+    public static final String IDLE_IMAGE_2_PATH = "assets/idle_2.png";
+    public static final String IDLE_IMAGE_3_PATH = "assets/idle_3.png";
+    public static final String RUN_IMAGE_0_PATH = "assets/run_0.png";
+    public static final String RUN_IMAGE_1_PATH = "assets/run_1.png";
+    public static final String RUN_IMAGE_2_PATH = "assets/run_2.png";
+    public static final String RUN_IMAGE_3_PATH = "assets/run_3.png";
+    public static final String RUN_IMAGE_4_PATH = "assets/run_4.png";
+    public static final String RUN_IMAGE_5_PATH = "assets/run_5.png";
+    public static final String JUMP_IMAGE_0_PATH = "assets/jump_0.png";
+    public static final String JUMP_IMAGE_1_PATH = "assets/jump_1.png";
+    public static final String JUMP_IMAGE_2_PATH = "assets/jump_2.png";
+    public static final String JUMP_IMAGE_3_PATH = "assets/jump_3.png";
+    public static final float VELOCITY_X = 300;
+    public static final float VELOCITY_Y = -650;
+    public static final float ZERO_VELOCITY = 0;
+    public static final float GRAVITY = 600;
+    public static final float MAX_ENERGY = 100;
+    public static final float MIN_ENERGY = 0;
+    public static final float ENERGY_INCREMENT = 1;
+    public static final float ENERGY_DECREMENT_LEFT_RIGHT = 0.5f;
+    public static final float ENERGY_DECREMENT_JUMP = 10;
+    public static final double TIME_BETWEEN_CLIPS = 0.1;
 
-    private static final String IDLE_IMAGE_0_PATH = "assets/idle_0.png";
-    private static final String IDLE_IMAGE_1_PATH = "assets/idle_1.png";
-    private static final String IDLE_IMAGE_2_PATH = "assets/idle_2.png";
-    private static final String IDLE_IMAGE_3_PATH = "assets/idle_3.png";
-    private static final String RUN_IMAGE_0_PATH = "assets/run_0.png";
-    private static final String RUN_IMAGE_1_PATH = "assets/run_1.png";
-    private static final String RUN_IMAGE_2_PATH = "assets/run_2.png";
-    private static final String RUN_IMAGE_3_PATH = "assets/run_3.png";
-    private static final String RUN_IMAGE_4_PATH = "assets/run_4.png";
-    private static final String RUN_IMAGE_5_PATH = "assets/run_5.png";
-    private static final String JUMP_IMAGE_0_PATH = "assets/jump_0.png";
-    private static final String JUMP_IMAGE_1_PATH = "assets/jump_1.png";
-    private static final String JUMP_IMAGE_2_PATH = "assets/jump_2.png";
-    private static final String JUMP_IMAGE_3_PATH = "assets/jump_3.png";
-    private static final float VELOCITY_X = 400;
-    private static final float VELOCITY_Y = -650;
-    private static final float ZERO_VELOCITY = 0;
-    private static final float GRAVITY = 600;
     private final UserInputListener inputListener;
     private float energy;
-    private static final float MAX_ENERGY = 100;
-    private static final float MIN_ENERGY = 0;
-    private static final float ENERGY_INCREMENT = 1;
-    private static final float ENERGY_DECREMENT_LEFT_RIGHT = 0.5f;
-    private static final float ENERGY_DECREMENT_JUMP = 10;
-    private static final double TIME_BETWEEN_CLIPS = 0.1;
     private final AnimationRenderable idleAnimation;
     private final AnimationRenderable runAnimation;
     private final AnimationRenderable jumpAnimation;
@@ -202,7 +202,7 @@ public class Avatar extends GameObject {
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);
-        if (other.getTag().equals(Terrain.SURFACE_TAG)) {
+        if (other.getTag().equals(Terrain.GROUND_TAG)) {
             this.transform().setVelocityY(ZERO_VELOCITY);
         }
     }

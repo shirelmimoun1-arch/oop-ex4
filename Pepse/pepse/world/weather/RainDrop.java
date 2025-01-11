@@ -12,9 +12,9 @@ import java.util.Random;
 public class RainDrop extends GameObject {
     public static final float FALL_VELOCITY = 200f;
     public static final String DROP_RAIN_TAG = "rainDrop";
-    private static final String DROP_IMAGE_PATH = "assets/waterdrop.png";
-    private static final int DROP_DIMENSION = 50;
-    private static final Float DROP_PLACE = 40f;
+    public static final String DROP_IMAGE_PATH = "assets/waterdrop.png";
+    public static final int DROP_DIMENSION = 50;
+    public static final Float DROP_PLACE = 40f;
 
 
     /**

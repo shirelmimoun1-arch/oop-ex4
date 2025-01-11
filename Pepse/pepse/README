@@ -2,6 +2,14 @@ shirlel25,talia3
 325000057,211449483
 
 1. Trees:
+The Tree package contains of three classes:
+1) Flora - is responsible for creating trees. Thus contains a li
+2) Tree - is responsible for creating a single tree.
+    The Tree class contains three lists:
+    1) An ArrayList of Blocks for the trunk.
+    2) An ArrayList of Blocks for the leaves.
+    3) An ArrayList of Fruit objects.
+3) Fruit - is responsible for creating a single fruit. This class is a successor of the GameObject class.
 
 
 

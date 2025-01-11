@@ -14,9 +14,11 @@ import java.util.function.Consumer;
  * Represents a fruit in the game.
  */
 public class Fruit extends GameObject {
+    public static final float ENERGY_INCREMENT_FRUIT = 10;
+    public static final String FRUIT_NAME = "fruit";
+
     private final Renderable renderable;
     private final Consumer<Float> increaseAvatarsEnergy;
-    private static final float ENERGY_INCREMENT_FRUIT = 10;
 
     /**
      * Constructor for the fruit.
@@ -30,6 +32,7 @@ public class Fruit extends GameObject {
         super(topLeftCorner, Dimensions, renderable);
         this.renderable = renderable;
         this.increaseAvatarsEnergy = increaseAvatarsEnergy;
+        this.setTag(FRUIT_NAME);
     }
 
     /**
