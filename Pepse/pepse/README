@@ -1,7 +1,45 @@
 shirlel25,talia3
 325000057,211449483
 
-1. Trees:
+1.
+Classes in the trees Package
+   1) Flora
+       Responsibility: The Flora class is responsible for managing and creating tree objects across a
+       specified range. It generates trees at random positions based on a seed to ensure deterministic
+       and consistent placement.
+       Key Features:
+       Uses a groundHeightAt function to calculate tree positions relative to the terrain.
+       Implements randomness via a global seed to ensure reproducibility.
+       // Uses functional interfaces (BiConsumer, Consumer) to interact with the game world
+       // (e.g., adding/removing objects) and define custom fruit behaviors.
+
+   2) Tree
+       Responsibility: Represents a single tree within the game. It handles the creation of its individual
+       components: trunk, leaves, and fruits.
+       Key Features:
+       The trunk is built using blocks stacked vertically.
+       Leaves are created in a circular pattern around the top of the trunk, with additional animations
+       for leaf movement and size changes.
+       Fruits are created randomly among the leaves and are associated with a behavior to increase the
+       avatar's energy when collected.
+       Maintains separate lists for trunk blocks, leaves, and fruits.
+
+   3) Fruit
+       Responsibility: Represents individual fruits that grow on trees and interact with the avatar to
+       increase its energy.
+       Key Features:
+       Extends the GameObject class, inheriting its collision and rendering functionalities.
+       Contains logic to handle collisions with the avatar, including hiding the fruit and reappearing after
+       a day cycle.
+       Uses a functional interface (Consumer) to communicate energy increments to the avatar.
+
+   4) Leaf
+       Responsibility: Represents individual leaves on a tree, providing both visual and animated behavior.
+       Key Features:
+       Extends the GameObject class, inheriting rendering and animation capabilities.
+       Includes animations for movement like angle transitions and size changes.
+       Handles scheduling for animations using random delays, making each leaf's behavior appear unique.
+       Managed as part of the tree structure, with each tree responsible for its leaves.
 The Tree package contains of three classes:
 1) Flora - is responsible for creating trees. Thus contains a li
 2) Tree - is responsible for creating a single tree.
@@ -12,32 +50,77 @@ The Tree package contains of three classes:
 3) Fruit - is responsible for creating a single fruit. This class is a successor of the GameObject class.
 
 
+Relationships Between Classes:
+    Flora and Tree:
+    Flora is the high-level manager responsible for creating multiple Tree objects across a given range.
+    The Tree class is instantiated by Flora, with each tree's position and behavior determined by the
+    parameters provided by Flora. Thus the Flora class is dependent on the Tree class, and doesn't
+    contains it.
+
+    Tree and Fruit:
+    The Tree class manages the creation and placement of Fruit objects on its leaves.
+    Fruits are directly tied to their respective tree objects, and their behavior
+    (e.g., increasing the avatar's energy) is determined by a strategy provided during the tree's creation.
+
+    Tree and Leaf:
+    The Tree class creates and manages a collection of Leaf objects, arranging them in a circular pattern
+    around the trunk. Thus the Tree contains the Leaf class.
+    Each Leaf object is independently responsible for its animations, but the Tree manages their creation
+    and inclusion as part of the tree structure.
+
+    Leaf and Fruit:
+    Fruits are placed on Leaf objects, with randomness determining their location.
+    The size of the Fruit depends on the size of the leaves, so the Fruit class is using the size constant
+    of the leaf class. Thus the Fruit class is dependent on the Leaf class.
+
+Design Patterns Used
+   Composite Pattern:
+   Each Tree object is composed of multiple blocks: trunk blocks, leaf object and fruit object,
+   which together form a cohesive unit.
+   The tree components are managed as lists, emphasizing their hierarchical structure.
+   Strategy Pattern:
+   The behavior of the fruits - increasing avatar energy, is implemented via a functional interface
+   (Consumer). This allows different strategies for fruit interactions without modifying the Fruit or
+   Tree classes.
 
 
-2.Cloud:
-We create a class for the cloud. the cloud is observer of the avatar do the cloud is know when the avatar is jump
-we send 2 callback in the contractor of the cloud :
-1.gameObjects()::removeGameObject
-2.gameObjects()::addGameObject
-and by this callback the cloud add and erase the drop by the transition function.
-we also create class to the rain drop and its the cloud responsabbilty to add and remove the raindrop according OOP pranciple
-we add image to the raindrop and the cloud so its look nicer
+2.
+We create package of weather that include cloud and raindrop classes.
+Classes in the weather Package:
+    1) Cloud Class
+        Responsibility:
+        Represents a cloud in the game that Moves across the screen using a Transition and responds
+        to avatar actions (jumps) by generating rain.
+
+        Key Features:
+        Extends GameObject and implements AvatarObserver.
+        Responsible for adding and removing RainDrop objects to specific layer using callbacks provided
+        during construction (addRainDrop and removeRainDrop).
+        Contains logic to generate random rain drops with varying positions.
+
+        Design Patterns Used:
+            Observer:
+            Implements AvatarObserver, enabling it to react when the avatar jumps.
+            Callback:
+            The cloud receives addRainDrop and removeRainDrop as BiConsumer callbacks,
+            allowing it to interact with the game object collection without direct dependency.
 
 
+    2) RainDrop class
+        Responsibility:
+        Represents a single raindrop falling from the cloud.
+
+        Key Features:
+        Extends GameObject.
+        Initialized with position, image, and velocity influenced by the cloud's movement.
+
+        Design Patterns Used:
+        The cloud exclusively manages rain creation and destruction,
+        aligning with the single responsibility principle.
+
+Relationships Between the Classes:
+    The Cloud class manages the lifecycle of RainDrop objects.
+    It creates and remove them in response to the avatar's jump action.
+    We send callback from PepseGameManager to add and remove the rainDrop from the game object list.
 
 
-
-4 החל מהשורה הרביעית ענו בקובץ על השאלות הבאות:
-הסבירו על הדרך שבה בחרתם לממש את החבילה trees, התייחסו בתשובתכם לנקודות
-הבאות:
-.10.2.4.1 פרטו על המחלקות השונות שיצרת בחבילה.
-.10.2.4.2 הסבירו על הקשרים בין המחלקות.
-.10.2.4.3 האם השתמשתם בתבנית עיצוב כלשהי?
-
-בהנחיות לכתיבת הREADME בתרגיל 4 כתוב:
-
-"הסבירו על הדרך שבה בחרתם לממש את החבילה trees"
-
-נבקש שמעבר להסבר על המחלקה של העצים תרחיבו גם על הבחירות העיצוביות הנוגעות לענן ובאופן כללי על הבחירות העיצוביות בקוד
-
-בהצלחה
