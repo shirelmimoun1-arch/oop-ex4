@@ -13,9 +13,21 @@ import java.util.List;
  * Terrain for the game.
  */
 public class Terrain {
+    /**
+     * A factor used to determine the ground height at the starting x-coordinate.
+     */
     public static final float HORIZONTAL_FACTOR = (float) 2 / 3;
+    /**
+     * The depth of the terrain.
+     */
     public static final int TERRAIN_DEPTH = 20;
+    /**
+     * Tag for the ground object.
+     */
     public static final String GROUND_TAG = "ground";
+    /**
+     * The color of the ground.
+     */
     public static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
 
     private final int groundHeightAtX0;

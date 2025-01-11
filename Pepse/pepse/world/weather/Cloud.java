@@ -18,12 +18,33 @@ import java.util.function.BiConsumer;
  * Represents a cloud in the game.
  */
 public class Cloud extends GameObject implements AvatarObserver {
+    /**
+     * Cloud movement speed.
+     */
     public static final float CLOUD_SPEED = 100f;
+    /**
+     * Cloud size in blocks.
+     */
     public static final int SIZE_CLOUD_IN_BLOCK = 6;
+    /**
+     *  tag for the cloud.
+     */
     public static final String CLOUD_TAG = "cloud";
+    /**
+     *  Cloud image path.
+     */
     public static final String CLOUD_PATH = "assets/cloud.png";
+    /**
+     *Minimum raindrops per rain event.
+     */
     public static final int MIN_NUM_DROPS = 3;
+    /**
+     * Maximum raindrops per rain event.
+     */
     public static final int MAX_NUM_DROPS = 6;
+    /**
+     * Raindrop lifetime in seconds.
+     */
     public static final Float TIME_OF_RAIN = 2f;
 
     private final ImageReader imageReader;

@@ -11,7 +11,13 @@ import java.awt.*;
  * Represents the sky.
  */
 public class Sky {
+    /**
+     * The color of the sky.
+     */
     public static final Color BASIC_SKY_COLOR = Color.decode("#80C6E5");
+    /**
+     * Tag for the sky object.
+     */
     public static final String SKY_TAG = "sky";
 
     /**

@@ -15,9 +15,21 @@ import java.awt.*;
  * Represents the sun - moves across the sky and changes its position.
  */
 public class Sun {
+    /**
+     *  Full rotation angle for the sun's circular movement.
+     */
     public static final Float MIDNIGHT_OPACITY = 360f;
+    /**
+     * tag for the sun.
+     */
     public static final String SUN_TAG = "sun";
+    /**
+     *  Factor determining the sun's size relative to the window width.
+     */
     public static final Float RADIUS_FACTOR = 0.1f;
+    /**
+     * Vertical position factor for the sun's orbit center
+     */
     public static final Float SUN_CENTER_FACTOR = 1/3f;
 
     /**

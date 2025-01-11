@@ -14,7 +14,13 @@ import java.util.function.Consumer;
  * Represents a fruit in the game.
  */
 public class Fruit extends GameObject {
+    /**
+     * The amount of energy the avatar gains when it collects a fruit.
+     */
     public static final float ENERGY_INCREMENT_FRUIT = 10;
+    /**
+     * Tag for fruit objects.
+     */
     public static final String FRUIT_NAME = "fruit";
 
     private final Renderable renderable;

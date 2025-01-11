@@ -19,15 +19,45 @@ import java.util.function.Consumer;
  * Represents a tree in the game.
  */
 public class Tree {
+    /**
+     * The color of the tree's leaves.
+     */
     public static final Color LEAF_COLOR = new Color(50, 200, 30);
+    /**
+     * The color of the tree's trunk.
+     */
     public static final Color TRUNK_COLOR = new Color(100, 50, 20);
+    /**
+     * The color of the tree's fruits.
+     */
     public static final Color FRUIT_COLOR = new Color(255, 50, 30);
+    /**
+     * The minimum height (in blocks) of the tree trunk
+     */
     public static final int MIN_TRUNK_HEIGHT = 6;
+    /**
+     * The maximum height (in blocks) of the tree trunk
+     */
     public static final int MAX_TRUNK_HEIGHT = 11;
+    /**
+     *  The radius of the area around the trunk where leaves are generated.
+     */
     public static final int LEAVES_RADIUS = 6;
+    /**
+     * The tag assigned to the trunk blocks
+     */
     public static final String TRUNK_BLOCK_NAME = "trunk";
+    /**
+     *  The probability of a leaf being generated at a given position.
+     */
     public static final double LEAF_RANDOMNESS_BOUND = 0.5;
+    /**
+     * The probability of fruit being generated on a leaf.
+     */
     public static final double FRUIT_RANDOMNESS_BOUND = 0.3;
+    /**
+     * The x-coordinate of the trunk's blocks.
+     */
     public static final int TRUNK_X_POSITION = 0;
 
     private final Vector2 treePosition;

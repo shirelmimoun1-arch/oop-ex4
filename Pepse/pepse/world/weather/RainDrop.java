@@ -10,10 +10,25 @@ import java.util.Random;
  * Represents one rain drop object in the game.
  */
 public class RainDrop extends GameObject {
+    /**
+     * The speed at which the raindrop falls vertically.
+     */
     public static final float FALL_VELOCITY = 200f;
+    /**
+     * The tag for rain drop object.
+     */
     public static final String DROP_RAIN_TAG = "rainDrop";
+    /**
+     * The path to the image of the rain drop.
+     */
     public static final String DROP_IMAGE_PATH = "assets/waterdrop.png";
+    /**
+     * The dimension of the rain drop.
+     */
     public static final int DROP_DIMENSION = 50;
+    /**
+     * A constant used to calculate the horizontal velocity variation of the raindrop.
+     */
     public static final Float DROP_PLACE = 40f;
 
 

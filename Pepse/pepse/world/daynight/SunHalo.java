@@ -11,8 +11,17 @@ import java.awt.*;
  * Represents the sun halo - changes its size according to the sun.
  */
 public class SunHalo{
+    /**
+     * ag for the sun halo object.
+     */
     public static final String SUN_HALO_TAG = "sunHalo";
+    /**
+     * he color of the sun halo.
+     */
     public static final Color HALO_COLOR = new Color(255, 255, 0, 20);
+    /**
+     * Factor that determines the size of the sun halo relative to the sun's size.
+     */
     public static final Float FACTOR_SUN_HALO = 2f;
 
     /**
