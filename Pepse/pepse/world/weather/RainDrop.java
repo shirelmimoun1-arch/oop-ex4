@@ -4,6 +4,7 @@ import danogl.GameObject;
 import danogl.components.CoordinateSpace;
 import danogl.gui.ImageReader;
 import danogl.util.Vector2;
+
 import java.util.Random;
 
 /**
@@ -42,14 +43,16 @@ public class RainDrop extends GameObject {
 
     /**
      * Constructor for RainDrop object.
+     *
      * @param topLeftCorner - position of the rain drop.
-     * @param imageReader - image reader for the rain drop.
+     * @param imageReader   - image reader for the rain drop.
      * @param cloudVelocity - velocity of the cloud the rainDrop falling from.
      */
-    public RainDrop(Vector2 topLeftCorner, ImageReader imageReader,Vector2 cloudVelocity) {
+    public RainDrop(Vector2 topLeftCorner, ImageReader imageReader, Vector2 cloudVelocity) {
         super(topLeftCorner, Vector2.ONES.mult(DROP_DIMENSION), imageReader.readImage(DROP_IMAGE_PATH,
                 true));
-        float randomXVelocity = cloudVelocity.x() + (new Random()).nextFloat() * DROP_PLACE -  DROP_PLACE*FACTOR_HALF;
+        float randomXVelocity = cloudVelocity.x() +
+                (new Random()).nextFloat() * DROP_PLACE - DROP_PLACE * FACTOR_HALF;
         setVelocity(new Vector2(randomXVelocity, FALL_VELOCITY));
         transform().setVelocityY(FALL_VELOCITY);
         this.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
