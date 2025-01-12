@@ -36,25 +36,18 @@ public class Tree {
     private final List<GameObject> leaves;
     private final List<GameObject> fruits;
     private final Random rand;
-//    private final BiConsumer<GameObject, Integer> addObject;
-//    private final BiConsumer<GameObject, Integer> removeObject;
 
     /**
      * Create a tree object.
      * @param treePosition - position of the tree.
      * @param fruitStrategy - strategy for the fruit.
      * @param rand - random object.
-     * @param addObject - function to add object to the game.
-     * @param removeObject - function to remove object from the game.
      */
     public Tree(Vector2 treePosition, Consumer<Float> fruitStrategy,
-                Random rand, BiConsumer<? extends GameObject, Integer> addObject,
-                BiConsumer<GameObject, Integer> removeObject) {
+                Random rand) {
         this.treePosition = treePosition;
         this.fruitStrategy = fruitStrategy;
         this.rand = rand;
-//        this.addObject = addObject;
-//        this.removeObject = removeObject;
         this.trunk = new ArrayList<>();
         this.leaves = new ArrayList<>();
         this.fruits = new ArrayList<>();
@@ -76,8 +69,6 @@ public class Tree {
                     GameObject fruit = new Fruit(fruitPosition, new Vector2(Leaf.LEAF_SIZE, Leaf.LEAF_SIZE),
                             fruitRenderable, fruitStrategy);
                     fruits.add(fruit);
-//                    removeObject.accept(leaf, PepseGameManager.SCENERY_LAYER);
-//                addObject.accept(fruit, Layer.STATIC_OBJECTS);
                 }
             }
         }

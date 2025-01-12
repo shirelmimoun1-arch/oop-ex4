@@ -26,7 +26,7 @@ import java.util.Random;
  */
 public class PepseGameManager extends GameManager {
     public static  final int DAY_CYCLE = 30;
-    public static final int BUFFER = 1000;
+    public static final int BUFFER = 500;
     public static final String EMPTY_STRING = "";
     public static final int AVATAR_Y_POSITION_OFFSET = 100;
     public static final int SCENERY_LAYER = -10;
@@ -73,8 +73,7 @@ public class PepseGameManager extends GameManager {
         createAvatar(inputListener, imageReader);
         createCloud(imageReader);
         createUiText();
-        this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed,
-                gameObjects()::addGameObject, gameObjects()::removeGameObject);
+        this.flora = new Flora(terrain::groundHeightAt, avatar::increaseEnergy, globalSeed);
         float halfOfWindowWidth = windowDimensions.x() * FACTOR_OF_HALF;
         this.localWorldMin = avatar.getCenter().x() - halfOfWindowWidth - BUFFER;
         this.localWorldMax= avatar.getCenter().x() + halfOfWindowWidth + BUFFER;
@@ -125,16 +124,14 @@ public class PepseGameManager extends GameManager {
     }
 
     private void generateObjectsInRange(int newMinX, int newMaxX) {
-//        System.out.println("Generating objects in range: [" + newMinX + ", " + newMaxX + "]");
         List<Block> blockList = terrain.createInRange(newMinX, newMaxX);
         for (Block block : blockList) {
-            gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
-//            if(block.getTag().equals(Terrain.GROUND_TAG)){
-//                gameObjects().addGameObject(block, Layer.BACKGROUND);
-//            }
-//            else {
-//                gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
-//            }
+            if(block.getTag().equals(Terrain.GROUND_TAG)){
+                gameObjects().addGameObject(block, SCENERY_LAYER);
+            }
+            else {
+                gameObjects().addGameObject(block, Layer.STATIC_OBJECTS);
+            }
         }
         List<Tree> trees = flora.createInRange(newMinX, newMaxX);
         for (Tree tree : trees) {
@@ -151,7 +148,6 @@ public class PepseGameManager extends GameManager {
     }
 
     private void removeOutOfRangeObjects() {
-//        System.out.println("Removing objects out of range: [" + localWorldMin + ", " + localWorldMax + "]");
         for(GameObject gameObject : gameObjects().objectsInLayer(Layer.STATIC_OBJECTS)) {
             if (gameObject.getTopLeftCorner().x() < localWorldMin ||
                     gameObject.getTopLeftCorner().x() > localWorldMax){
@@ -193,6 +189,22 @@ public class PepseGameManager extends GameManager {
             localWorldMax -= BUFFER;
             removeOutOfRangeObjects();
         }
+        if(avatar.getCenter().y() > windowDimensions.y()){
+            System.out.println(avatar.getCenter().y());
+            avatar.setCenter(new Vector2(avatar.getCenter().x(),
+                    terrain.groundHeightAt(avatar.getCenter().x()) + AVATAR_Y_POSITION_OFFSET));
+        }
+
+//        int numOfStaticObjects = 0;
+//        for(GameObject gameObject : gameObjects().objectsInLayer(Layer.STATIC_OBJECTS)) {
+//            numOfStaticObjects++;
+//        }
+//        System.out.println(numOfStaticObjects + "numOfStaticObjects");
+//        int numOfCenery = 0;
+//        for (GameObject gameObject : gameObjects().objectsInLayer(SCENERY_LAYER)) {
+//            numOfCenery++;
+//        }
+//        System.out.println(numOfCenery + "numOfCenery");
     }
 
     /**
@@ -205,13 +217,13 @@ public class PepseGameManager extends GameManager {
 }
 
 //TODO:
-// 6. check if static classes are needed
 // 10. check the responsability to add the tree lists - and change the flora and tree constructor accordingly
 // 11. הגדרת התנגשות בין שכבות קיימות - אין צורך נכון?
 // 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט? או שחייב להוסיף את האדמה התת קרקעית בשכבה אחרת
-// 13. manage thee fruit to be on the trunk and to hidden under.
 // 14. check if its a problem that the leaf isn't removed, but rendered null.
+// 15. is the color randomness must be reconstructed?
 
+// 13. manage thee fruit to be on the trunk and to hidden under.
 // 1. check if press at the same time on left and right is working V
 // 2. sun layer- add new layer? or add new layer to the ground? V
 // 3. is it right to add the energy of the fruit in the avatar? or send a callback to the fruit? V

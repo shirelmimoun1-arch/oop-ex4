@@ -18,17 +18,12 @@ public class Flora {
     private final Function<Float, Float> groundHeightAt;
     private final Consumer<Float> fruitStrategy;
     private final int globalSeed;
-    private final BiConsumer<GameObject, Integer> addObject;
-    private final BiConsumer<GameObject, Integer> removeObject;
 
     public Flora(Function<Float, Float> groundHeightAt, Consumer<Float> fruitStrategy,
-                 int globalSeed, BiConsumer<GameObject, Integer> addObject,
-                 BiConsumer<GameObject, Integer> removeObject) {
+                 int globalSeed) {
         this.groundHeightAt = groundHeightAt;
         this.fruitStrategy = fruitStrategy;
         this.globalSeed = globalSeed;
-        this.addObject = addObject;
-        this.removeObject = removeObject;
     }
 
     public List<Tree> createInRange(int minX, int maxX) {
@@ -39,7 +34,7 @@ public class Flora {
             Random random = new Random(Objects.hash(x, globalSeed));
             if(random.nextFloat() < TREE_RANDOMNESS_BOUND){
                 Vector2 treePosition = new Vector2(x, groundHeightAt.apply((float)x) - Block.SIZE);
-                Tree tree = new Tree(treePosition, this.fruitStrategy, random, addObject, removeObject);
+                Tree tree = new Tree(treePosition, this.fruitStrategy, random);
                 trees.add(tree);
             }
         }

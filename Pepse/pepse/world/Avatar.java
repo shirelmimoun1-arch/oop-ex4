@@ -202,7 +202,7 @@ public class Avatar extends GameObject {
     @Override
     public void onCollisionEnter(GameObject other, Collision collision) {
         super.onCollisionEnter(other, collision);
-        if (other.getTag().equals(Terrain.GROUND_TAG)) {
+        if (other.getTag().equals(Terrain.SURFACE_TAG)) {
             this.transform().setVelocityY(ZERO_VELOCITY);
         }
     }

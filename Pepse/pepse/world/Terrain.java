@@ -16,12 +16,13 @@ public class Terrain {
     public static final float HORIZONTAL_FACTOR = (float) 2 / 3;
     public static final int TERRAIN_DEPTH = 20;
     public static final String GROUND_TAG = "ground";
+    public static final String SURFACE_TAG = "surface";
+    private static final int FIRST_LAYER = 0;
+    private static final int SECOND_LAYER = 1;
     public static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
 
     private final int groundHeightAtX0;
     private final NoiseGenerator noiseGenerator;
-//    public static final String SURFACE_TAG = "surface";
-//    private static final int FIRST_LAYER = 0;
 
     /**
      * Constructor for Terrain object.
@@ -61,13 +62,13 @@ public class Terrain {
                 Vector2 blockPosition = new Vector2(x, groundHeight + i * Block.SIZE);
                 Block block = new Block(blockPosition, renderable);
                 blocksList.add(block);
-                block.setTag(GROUND_TAG);
-//                if (i == FIRST_LAYER){
-//                    block.setTag(SURFACE_TAG);
-//                }
-//                else {
-//                    block.setTag(GROUND_TAG);
-//                }
+//                block.setTag(GROUND_TAG);
+                if (i == FIRST_LAYER || i == SECOND_LAYER){
+                    block.setTag(SURFACE_TAG);
+                }
+                else {
+                    block.setTag(GROUND_TAG);
+                }
             }
         }
         return blocksList;
