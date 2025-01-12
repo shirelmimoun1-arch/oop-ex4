@@ -25,14 +25,41 @@ import java.util.Random;
  * The PepseGameManager class for the simulation the game.
  */
 public class PepseGameManager extends GameManager {
+    /***
+     *Duration of the day-night cycle in seconds.
+     */
     public static  final int DAY_CYCLE = 30;
-    public static final int BUFFER = 500;
+    /**
+     * Buffer distance for terrain generation beyond the visible screen.
+     */
+    public static final int BUFFER = 1000;
+    /**
+     * Represents an empty string, used for initializing text.
+     */
     public static final String EMPTY_STRING = "";
+    /**
+     * Vertical offset for positioning the avatar above the ground.
+     */
     public static final int AVATAR_Y_POSITION_OFFSET = 100;
+    /**
+     * The layer for the scenery objects.
+     */
     public static final int SCENERY_LAYER = -10;
+    /**
+     * A constant factor representing 0.5.
+     */
     public static final float FACTOR_OF_HALF = 0.5f;
+    /**
+     * Factor for setting the vertical position of clouds relative to the window
+     */
     public static final float CLOUD_POSITION_FACTOR = 0.25f;
+    /**
+     * Size of the energy UI renderer.
+     */
     public static final int ENERGY_RENDERER_SIZE = 100;
+    /**
+     * Represents a zero value used for initial positions.
+     */
     public static final int ZERO_FACTOR = 0;
 
     private final int globalSeed = new Random().nextInt();
@@ -52,7 +79,7 @@ public class PepseGameManager extends GameManager {
      * @param inputListener Contains a single method: isKeyPressed, which returns whether
      *                      a given key is currently pressed by the user or not. See its
      *                      documentation.
-     * @param windowController Contains an array of helpful, self explanatory methods
+     * @param windowController Contains an array of helpful, self-explanatory methods
      *                         concerning the window.
      */
     @Override
@@ -189,22 +216,6 @@ public class PepseGameManager extends GameManager {
             localWorldMax -= BUFFER;
             removeOutOfRangeObjects();
         }
-        if(avatar.getCenter().y() > windowDimensions.y()){
-            System.out.println(avatar.getCenter().y());
-            avatar.setCenter(new Vector2(avatar.getCenter().x(),
-                    terrain.groundHeightAt(avatar.getCenter().x()) + AVATAR_Y_POSITION_OFFSET));
-        }
-
-//        int numOfStaticObjects = 0;
-//        for(GameObject gameObject : gameObjects().objectsInLayer(Layer.STATIC_OBJECTS)) {
-//            numOfStaticObjects++;
-//        }
-//        System.out.println(numOfStaticObjects + "numOfStaticObjects");
-//        int numOfCenery = 0;
-//        for (GameObject gameObject : gameObjects().objectsInLayer(SCENERY_LAYER)) {
-//            numOfCenery++;
-//        }
-//        System.out.println(numOfCenery + "numOfCenery");
     }
 
     /**
@@ -217,13 +228,13 @@ public class PepseGameManager extends GameManager {
 }
 
 //TODO:
+// 6. check if static classes are needed
 // 10. check the responsability to add the tree lists - and change the flora and tree constructor accordingly
 // 11. הגדרת התנגשות בין שכבות קיימות - אין צורך נכון?
 // 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט? או שחייב להוסיף את האדמה התת קרקעית בשכבה אחרת
-// 14. check if its a problem that the leaf isn't removed, but rendered null.
-// 15. is the color randomness must be reconstructed?
-
 // 13. manage thee fruit to be on the trunk and to hidden under.
+// 14. check if its a problem that the leaf isn't removed, but rendered null.
+
 // 1. check if press at the same time on left and right is working V
 // 2. sun layer- add new layer? or add new layer to the ground? V
 // 3. is it right to add the energy of the fruit in the avatar? or send a callback to the fruit? V

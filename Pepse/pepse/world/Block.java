@@ -10,6 +10,9 @@ import danogl.util.Vector2;
  * Use for the terrain, and tree.
  */
 public class Block extends GameObject {
+    /**
+     * Size of the block.
+     */
     public static final int SIZE = 30;
 
     /**

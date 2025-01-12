@@ -14,9 +14,21 @@ import java.awt.*;
  * Represents the night - changes its opacity.
  */
 public class Night {
+    /**
+     * The opacity value representing the full night
+     */
     public static final Float MIDNIGHT_OPACITY = 0.5f;
+    /**
+     * The opacity value representing the day
+     */
     public static final Float DAYLIGHT_OPACITY = 0f;
+    /**
+     *  Factor used to calculate half of the day/night cycle duration for the transition.
+     */
     public static final Float FACTOR_OF_HALF = 0.5f;
+    /**
+     * tag for the night object.
+     */
     public static final String NIGHT_TAG = "night";
 
     /**
@@ -30,7 +42,7 @@ public class Night {
         GameObject night = new GameObject(Vector2.ZERO, windowDimensions, nightRenderable);
         night.setCoordinateSpace(CoordinateSpace.CAMERA_COORDINATES);
         night.setTag(NIGHT_TAG);
-        new Transition<>(night, night.renderer()::setOpaqueness, DAYLIGHT_OPACITY, // initial transition value
+        new Transition<>(night, night.renderer()::setOpaqueness, DAYLIGHT_OPACITY,
                 MIDNIGHT_OPACITY,
                 Transition.CUBIC_INTERPOLATOR_FLOAT,
                 cycleLength*FACTOR_OF_HALF, // transition fully over half a day

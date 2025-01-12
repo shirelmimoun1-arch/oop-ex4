@@ -11,14 +11,27 @@ import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
-
+/**
+ * This class is responsible for creating trees in the game.
+ */
 public class Flora {
+    /**
+     *The probability of a tree being generated at a given position.
+     */
     public static final double TREE_RANDOMNESS_BOUND = 0.1;
 
     private final Function<Float, Float> groundHeightAt;
     private final Consumer<Float> fruitStrategy;
     private final int globalSeed;
 
+    /**
+     * Constructor for the Flora class.
+     * @param groundHeightAt - A function that returns the ground height at a given x coordinate.
+     * @param fruitStrategy - A strategy for creating fruits.
+     * @param globalSeed - The global seed for the game.
+     * @param addObject - A consumer for adding game objects.
+     * @param removeObject - A consumer for removing game objects.
+     */
     public Flora(Function<Float, Float> groundHeightAt, Consumer<Float> fruitStrategy,
                  int globalSeed) {
         this.groundHeightAt = groundHeightAt;
@@ -26,6 +39,12 @@ public class Flora {
         this.globalSeed = globalSeed;
     }
 
+    /**
+     * Create trees in the given range.
+     * @param minX - The minimum x value of the range.
+     * @param maxX - The maximum x value of the range.
+     * @return List of trees.
+     */
     public List<Tree> createInRange(int minX, int maxX) {
         List<Tree> trees = new ArrayList<>();
         int startX = (int) Math.floor(minX / (double) Block.SIZE) * Block.SIZE;

@@ -11,7 +11,11 @@ import java.util.function.Supplier;
  * Represents the energy UI in the game.
  */
 public class EnergyUi extends GameObject {
+    /**
+     * The prefix string used for displaying energy in the UI.
+     */
     public static final String ENERGY_FORMAT = "Energy: ";
+
     private final TextRenderable renderable;
     private final Supplier<Float> energySupplier;
 
