@@ -12,7 +12,6 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 
 /**
@@ -113,7 +112,6 @@ public class Tree {
             Block trunkBlock = new Block(blockPosition, trunkRenderable);
             trunkBlock.setTag(TRUNK_BLOCK_NAME);
             trunk.add(trunkBlock);
-//            addObject.accept(trunkBlock, Layer.STATIC_OBJECTS);
         }
     }
 
@@ -129,8 +127,6 @@ public class Tree {
                     Vector2 leafDimension = new Vector2(Leaf.LEAF_SIZE, Leaf.LEAF_SIZE);
                     GameObject leafBlock = new Leaf(blockPosition, leafDimension, leafRenderable);
                     leaves.add(leafBlock);
-//                    addObject.accept(leafBlock, Layer.STATIC_OBJECTS);
-
                 }
             }
         }

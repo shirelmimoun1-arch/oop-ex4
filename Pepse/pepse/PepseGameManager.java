@@ -227,21 +227,5 @@ public class PepseGameManager extends GameManager {
     }
 }
 
-//TODO:
-// 6. check if static classes are needed
-// 10. check the responsability to add the tree lists - and change the flora and tree constructor accordingly
-// 11. הגדרת התנגשות בין שכבות קיימות - אין צורך נכון?
-// 12. האם אפשר להגדיר את כל בלוקי האדמה להיות סטטים ופשוט להגדיר שאין התנגשות בין סטטי לסטטי אלה רק בין סטטי לדיפולט? או שחייב להוסיף את האדמה התת קרקעית בשכבה אחרת
-// 13. manage thee fruit to be on the trunk and to hidden under.
-// 14. check if its a problem that the leaf isn't removed, but rendered null.
-
-// 1. check if press at the same time on left and right is working V
-// 2. sun layer- add new layer? or add new layer to the ground? V
-// 3. is it right to add the energy of the fruit in the avatar? or send a callback to the fruit? V
-// 4. center cycle of the sun - factor from terrain V
-// 5. infinite world - is it a problem that after the fruit is eaten and out of frame - it comes back V
-// 8. Is it okay that the fruit renderable is changing to null instead of being removed ? V
-// 9. read the forum on the layers and imply. שימוש בתגים באדמה V
-
 
 

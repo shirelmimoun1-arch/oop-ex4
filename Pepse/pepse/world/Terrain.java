@@ -26,12 +26,25 @@ public class Terrain {
      */
     public static final String GROUND_TAG = "ground";
     /**
-     * The color of the ground.
+     * Tag for the two first ground layer in terrain.
      */
     public static final String SURFACE_TAG = "surface";
+    /**
+     * The first layer of the terrain.
+     */
     private static final int FIRST_LAYER = 0;
+    /**
+     * The second layer of the terrain.
+     */
     private static final int SECOND_LAYER = 1;
+    /**
+     * The color of the ground.
+     */
     public static final Color BASE_GROUND_COLOR = new Color(212, 123, 74);
+    /**
+     * A factor used to determine the noise value.
+     */
+    public static final float NOISE_FACTOR =7f;
 
     private final int groundHeightAtX0;
     private final NoiseGenerator noiseGenerator;
@@ -52,7 +65,7 @@ public class Terrain {
      * @return - ground height at x coordinate.
      */
     public float groundHeightAt(float x) {
-        float noise = (float) noiseGenerator.noise(x, Block.SIZE * 7);
+        float noise = (float) noiseGenerator.noise(x, Block.SIZE * NOISE_FACTOR);
         return groundHeightAtX0 + noise;
     }
 

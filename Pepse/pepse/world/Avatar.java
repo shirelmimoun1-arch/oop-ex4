@@ -87,7 +87,7 @@ public class Avatar extends GameObject {
      */
     public static final float VELOCITY_Y = -650;
     /**
-     * Used to reset the velocity to 0.
+     * Used to reset the velocity to 0 or check if equal zero.
      */
     public static final float ZERO_VELOCITY = 0;
     /**
@@ -118,6 +118,11 @@ public class Avatar extends GameObject {
      * Time between animation clips
      */
     public static final double TIME_BETWEEN_CLIPS = 0.1;
+    /**
+     * Factor to calculate the avatar's dimensions
+     */
+    public static final float AVATAR_DIMENSIONS_FACTOR = 50f;
+
 
     private final UserInputListener inputListener;
     private float energy;
@@ -135,7 +140,7 @@ public class Avatar extends GameObject {
      * @param imageReader   - image reader for the avatar
      */
     public Avatar(Vector2 topLeftCorner, UserInputListener inputListener, ImageReader imageReader) {
-        super(topLeftCorner, Vector2.ONES.mult(50),
+        super(topLeftCorner, Vector2.ONES.mult(AVATAR_DIMENSIONS_FACTOR),
                 imageReader.readImage(IDLE_IMAGE_0_PATH, true));
         physics().preventIntersectionsFromDirection(Vector2.ZERO);
         transform().setAccelerationY(GRAVITY);
@@ -196,10 +201,10 @@ public class Avatar extends GameObject {
     @Override
     public void update(float deltaTime) {
         super.update(deltaTime);
-        float xVel = 0;
+        float xVel = ZERO_VELOCITY;
         if (this.energy > MIN_ENERGY) {
             if (inputListener.isKeyPressed(KeyEvent.VK_SPACE)
-                    && getVelocity().y() == 0
+                    && getVelocity().y() == ZERO_VELOCITY
                     && this.energy >= MIN_ENERGY + ENERGY_DECREMENT_JUMP) {
                 transform().setVelocityY(VELOCITY_Y);
                 decreaseEnergy(ENERGY_DECREMENT_JUMP);
@@ -208,7 +213,7 @@ public class Avatar extends GameObject {
             }
             if (inputListener.isKeyPressed(KeyEvent.VK_LEFT) &&
                     inputListener.isKeyPressed(KeyEvent.VK_RIGHT) &&
-                    getVelocity().y() == 0) {
+                    getVelocity().y() == ZERO_VELOCITY) {
                 increaseEnergy(ENERGY_INCREMENT);
                 renderer().setRenderable(idleAnimation);
             }
@@ -224,14 +229,14 @@ public class Avatar extends GameObject {
             }
             transform().setVelocityX(xVel);
         }
-        if ((getVelocity().y() == 0 && getVelocity().x() == 0)) {
+        if ((getVelocity().y() == ZERO_VELOCITY && getVelocity().x() == ZERO_VELOCITY)) {
             increaseEnergy(ENERGY_INCREMENT);
             renderer().setRenderable(idleAnimation);
         }
     }
 
     private void manageLeft() {
-        if (getVelocity().y() == 0) {
+        if (getVelocity().y() == ZERO_VELOCITY) {
             decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
         }
         renderer().setRenderable(runAnimation);
@@ -242,7 +247,7 @@ public class Avatar extends GameObject {
     }
 
     private void manageRight() {
-        if (getVelocity().y() == 0) {
+        if (getVelocity().y() == ZERO_VELOCITY) {
             decreaseEnergy(ENERGY_DECREMENT_LEFT_RIGHT);
         }
         renderer().setRenderable(runAnimation);

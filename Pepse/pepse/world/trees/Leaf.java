@@ -36,7 +36,7 @@ public class Leaf extends GameObject {
      */
     public static final int LEAF_SIZE = 15;
 
-    private Random rand;
+    private final Random rand;
 
     /**
      * Constructor for leaf

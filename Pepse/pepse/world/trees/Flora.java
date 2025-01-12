@@ -1,13 +1,11 @@
 package pepse.world.trees;
 
-import danogl.GameObject;
 import danogl.util.Vector2;
 import pepse.world.Block;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.Random;
-import java.util.function.BiConsumer;
 import java.util.function.Consumer;
 import java.util.function.Function;
 
@@ -29,8 +27,6 @@ public class Flora {
      * @param groundHeightAt - A function that returns the ground height at a given x coordinate.
      * @param fruitStrategy - A strategy for creating fruits.
      * @param globalSeed - The global seed for the game.
-     * @param addObject - A consumer for adding game objects.
-     * @param removeObject - A consumer for removing game objects.
      */
     public Flora(Function<Float, Float> groundHeightAt, Consumer<Float> fruitStrategy,
                  int globalSeed) {

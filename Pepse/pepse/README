@@ -1,8 +1,7 @@
 shirlel25,talia3
 325000057,211449483
 
-1.
-Classes in the trees Package
+1. Classes in the trees Package
    1) Flora
        Responsibility: The Flora class is responsible for managing and creating tree objects across a
        specified range. It generates trees at random positions based on a seed to ensure deterministic
@@ -10,8 +9,6 @@ Classes in the trees Package
        Key Features:
        Uses a groundHeightAt function to calculate tree positions relative to the terrain.
        Implements randomness via a global seed to ensure reproducibility.
-       // Uses functional interfaces (BiConsumer, Consumer) to interact with the game world
-       // (e.g., adding/removing objects) and define custom fruit behaviors.
 
    2) Tree
        Responsibility: Represents a single tree within the game. It handles the creation of its individual
@@ -40,14 +37,6 @@ Classes in the trees Package
        Includes animations for movement like angle transitions and size changes.
        Handles scheduling for animations using random delays, making each leaf's behavior appear unique.
        Managed as part of the tree structure, with each tree responsible for its leaves.
-The Tree package contains of three classes:
-1) Flora - is responsible for creating trees. Thus contains a li
-2) Tree - is responsible for creating a single tree.
-    The Tree class contains three lists:
-    1) An ArrayList of Blocks for the trunk.
-    2) An ArrayList of Blocks for the leaves.
-    3) An ArrayList of Fruit objects.
-3) Fruit - is responsible for creating a single fruit. This class is a successor of the GameObject class.
 
 
 Relationships Between Classes:
@@ -55,7 +44,7 @@ Relationships Between Classes:
     Flora is the high-level manager responsible for creating multiple Tree objects across a given range.
     The Tree class is instantiated by Flora, with each tree's position and behavior determined by the
     parameters provided by Flora. Thus the Flora class is dependent on the Tree class, and doesn't
-    contains it.
+    contain it.
 
     Tree and Fruit:
     The Tree class manages the creation and placement of Fruit objects on its leaves.
@@ -84,8 +73,7 @@ Design Patterns Used
    Tree classes.
 
 
-2.
-We create package of weather that include cloud and raindrop classes.
+2. We create package of weather that include cloud and raindrop classes.
 Classes in the weather Package:
     1) Cloud Class
         Responsibility:
@@ -121,6 +109,14 @@ Classes in the weather Package:
 Relationships Between the Classes:
     The Cloud class manages the lifecycle of RainDrop objects.
     It creates and remove them in response to the avatar's jump action.
+    The Cloud class is dependent on the RainDrop class, and doesn't contain it.
     We send callback from PepseGameManager to add and remove the rainDrop from the game object list.
 
-
+Responsibility of Adding Game Objects
+    We decided to handle the addition of trees in the PepseGameManager rather than within the tree class
+    itself (By sending a callback), as it is more appropriate to add trees during the game's initialization
+    phase.
+    In contrast, we found it more suitable to handle the addition of raindrops within the Cloud class.
+    Unlike trees, raindrops are dynamic elements introduced during gameplay. Adding them at runtime reflects
+    their transient nature and ensures they are created only when needed, rather than during the game's
+    initialization.

@@ -5,7 +5,6 @@ import danogl.collisions.Layer;
 import danogl.components.CoordinateSpace;
 import danogl.components.Transition;
 import danogl.gui.ImageReader;
-import danogl.gui.WindowController;
 import danogl.gui.rendering.Camera;
 import danogl.util.Vector2;
 import pepse.world.AvatarObserver;
@@ -46,6 +45,16 @@ public class Cloud extends GameObject implements AvatarObserver {
      * Raindrop lifetime in seconds.
      */
     public static final Float TIME_OF_RAIN = 2f;
+    /**
+     * Initial brightness of the rainDrop.
+     */
+    public static final float INITIAL_BRIGHTNESS = 1f;
+    /**
+     * Final brightness of the rainDrop.
+     */
+    public static final float FINAL_BRIGHTNESS = 0f;
+
+
 
     private final ImageReader imageReader;
     private final BiConsumer<GameObject, Integer> removeRainDrop;
@@ -107,8 +116,8 @@ public class Cloud extends GameObject implements AvatarObserver {
             new Transition<>(
                     rainDrop,
                     rainDrop.renderer()::setOpaqueness,
-                    1f,
-                    0f,
+                    INITIAL_BRIGHTNESS,
+                    FINAL_BRIGHTNESS,
                     Transition.LINEAR_INTERPOLATOR_FLOAT,
                     TIME_OF_RAIN,
                     Transition.TransitionType.TRANSITION_ONCE,
