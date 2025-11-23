@@ -1,7 +1,7 @@
 # Pepse Game (OOP Ex4)  
 **Course:** Object-Oriented Programming — Exercise 4  
 **Repository:** [oop-ex4](https://github.com/shirelmimoun1-arch/oop-ex4)  
-**Author:** Shirel Mimoun  
+**Authors:** Shirel Mimoun and Talia Cohen
 
 ---
 
